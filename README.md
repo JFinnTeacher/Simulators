@@ -66,11 +66,7 @@ Each subject has its own folder, and each simulator is one HTML file named in lo
 
 **Online**
 
-If GitHub Pages is enabled for this repository, every simulator is also available at:
-
-```
-https://<username>.github.io/Simulators/<subject>/<simulator-name>.html
-```
+The simulators are being added to [Practical Teacher](https://www.practical-teacher.com), where you can use them in your browser without downloading anything.
 
 ---
 
