@@ -197,6 +197,7 @@
   .prog-desc { font-size: 0.85rem; color: var(--muted); margin: 6px 0 10px; }
   #example { width: 100%; padding: 5px; margin-top: 4px; }
   .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .buttons .wide { grid-column: 1 / -1; }
   .speed { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.9rem; }
   .speed input { flex: 1; }
 
@@ -369,12 +370,13 @@
         <button id="btn-trans" type="button">Step transition</button>
         <button id="btn-run" type="button">Run</button>
         <button id="btn-reset" type="button">Reset</button>
+        <button id="btn-reload" type="button" class="wide">Reload example</button>
       </div>
       <div class="speed">
         <label for="speed">Speed</label>
         <input type="range" id="speed" min="1" max="5" value="3">
       </div>
-      <p class="hint"><b>Step</b> shows one part of a transition (Read, Write, Move or Update). <b>Step transition</b> does a whole transition.</p>
+      <p class="hint"><b>Step</b> shows one part of a transition (Read, Write, Move or Update). <b>Step transition</b> does a whole transition. <b>Reset</b> starts again and keeps your tape and rules. <b>Reload example</b> puts the machine back to how the example started.</p>
     </div>
 
     <div class="card">
@@ -604,6 +606,7 @@
   let timer = null;
   let limitAt = STEP_LIMIT;
   let hasErrors = false;
+  let edited = false;      // the student has changed the example since it was loaded
 
   // Diagram builder
   let tool = "move";       // move | state | arrow
@@ -1552,6 +1555,7 @@
   // ---------------- Reset and changes ----------------
   function configChanged() {
     // The set-up changed before the machine started: start afresh with it.
+    edited = true;
     stopRun();
     sim = newSim();
     limitAt = STEP_LIMIT;
@@ -1588,6 +1592,7 @@
     $("halt-states").value = cfg.halt;
     syncTapeInputs();
     sim = null;
+    edited = false;
     buildTable();
     reset();
   }
@@ -1604,6 +1609,10 @@
   $("btn-trans").addEventListener("click", stepTransition);
   $("btn-run").addEventListener("click", () => (running ? stopRun() : startRun()));
   $("btn-reset").addEventListener("click", reset);
+  $("btn-reload").addEventListener("click", () => {
+    if (edited && !confirm("Reload the example? Your changes to the tape and rules will be lost.")) return;
+    loadExample($("example").value);
+  });
 
   // Tape: click cells and head slots
   $("tape").addEventListener("click", e => {

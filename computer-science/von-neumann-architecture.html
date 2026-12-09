@@ -129,6 +129,7 @@
   select { width: 100%; font-size: 0.95rem; padding: 5px; margin-top: 4px; }
   .prog-desc { font-size: 0.85rem; color: var(--muted); margin: 6px 0 10px; }
   .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .buttons .wide { grid-column: 1 / -1; }
   button {
     font-size: 0.95rem; padding: 7px 10px; border-radius: 6px; border: 1px solid #8a97a6;
     background: #eef2f6; color: var(--ink); cursor: pointer;
@@ -304,11 +305,13 @@
         <button id="btn-instr" type="button">Step instruction</button>
         <button id="btn-run" type="button">Run</button>
         <button id="btn-reset" type="button">Reset</button>
+        <button id="btn-reload" type="button" class="wide">Reload example</button>
       </div>
       <div class="speed">
         <label for="speed">Speed</label>
         <input type="range" id="speed" min="1" max="5" value="3">
       </div>
+      <p class="hint"><b>Reset</b> starts the program again and keeps your changes to memory. <b>Reload example</b> puts memory back to how the example started.</p>
     </div>
 
     <div class="card">
@@ -560,6 +563,7 @@
   // A memory cell is either an instruction {ins: "LDA", addr: 10} or data {num: 7}
   let mem, reg, prevReg, queue, halted, running, busy, waiting, resumeMode;
   let inputQueue, outputs, cycle, cuText, aluText, errorMsg, pending;
+  let setupMem, edited;   // memory as set up before running (with the student's edits)
 
   const stage = $("stage");
   const token = $("token");
@@ -793,6 +797,8 @@
           setTimeout(() => input.classList.remove("bad"), 900);
         } else {
           mem[i] = c;
+          setupMem[i] = { ...c };
+          edited = true;
         }
         renderMemory(true);
       });
@@ -1007,12 +1013,21 @@
     }
   }
 
+  function reload() {
+    // Put memory back to the example exactly as it was loaded.
+    const p = PROGRAMS[programSel.value];
+    setupMem = Array.from({ length: MEM_SIZE }, (_, i) => (p.mem[i] ? parseCell(p.mem[i]) : { num: 0 }));
+    edited = false;
+    reset();
+  }
+
   function reset() {
+    // Go back to the start of the run, keeping the student's edits to memory.
     running = false;
     token.getAnimations().forEach(a => a.cancel());
     token.style.display = "none";
     const p = PROGRAMS[programSel.value];
-    mem = Array.from({ length: MEM_SIZE }, (_, i) => (p.mem[i] ? parseCell(p.mem[i]) : { num: 0 }));
+    mem = setupMem.map(c => ({ ...c }));
     reg = { PC: 0, CIR: "", ACC: 0 };
     prevReg = null;
     queue = [];
@@ -1035,16 +1050,20 @@
     opt.textContent = p.name;
     programSel.appendChild(opt);
   }
-  programSel.addEventListener("change", reset);
+  programSel.addEventListener("change", reload);
   $("btn-step").addEventListener("click", () => { resumeMode = null; step(); });
   $("btn-instr").addEventListener("click", stepInstruction);
   $("btn-run").addEventListener("click", run);
   $("btn-reset").addEventListener("click", reset);
+  $("btn-reload").addEventListener("click", () => {
+    if (edited && !confirm("Reload the example? Your changes to memory will be lost.")) return;
+    reload();
+  });
   $("in-btn").addEventListener("click", submitInput);
   $("in-val").addEventListener("keydown", e => { if (e.key === "Enter") submitInput(); });
 
   buildMemory();
-  reset();
+  reload();
 })();
 </script>
 </body>

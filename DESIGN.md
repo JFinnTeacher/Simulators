@@ -75,7 +75,10 @@ The side panel always has these cards, in this order.
   | **Step** (`.primary`) | One smallest part of the process, such as one phase |
   | **Step &lt;unit&gt;** | One whole unit, such as *Step instruction* or *Step transition* |
   | **Run** / **Pause** | Runs at the chosen speed. The same button changes its label to Pause. |
-  | **Reset** | Goes back to the start. It should keep the student's edits to the set-up, as the Turing simulator does. Choosing an example from the list reloads that example. (The Von Neumann simulator's Reset reloads the example and loses edits to memory.) |
+  | **Reset** | Goes back to the initial state of the run: registers, tape, head, outputs, log and step count return to how they were before the first step. The student's edits to the set-up (memory, tape, rules) are kept, so they can change something and run it again. |
+
+- Under the 2×2 grid, a full-width **Reload example** button (`class="wide"`) puts the set-up back to the example exactly as it was loaded and discards the student's edits. If the student has edited anything, ask first with `confirm()`. Choosing an example from the list also loads it fresh.
+- Keep the set-up separate from the running state so Reset can restore it: for example `setupMem` and `mem` in Von Neumann, or `cfg` and `sim` in Turing.
 
 - A **Speed** range slider, `min="1" max="5" value="3"`, read from a `SPEEDS` array of millisecond delays (slowest first).
 - If the two step buttons need explaining, add a `.hint` line under them.
@@ -274,9 +277,9 @@ All the text students see (labels, hints, explanations, notes and questions) fol
 - [ ] File at `<subject>/<name>.html`, one file, works offline, no console errors.
 - [ ] Header with title and "LC &lt;Subject&gt;: …" subtitle.
 - [ ] Main area shows the model as it appears in the textbook and exam papers, with editable set-up and a hint under each card.
-- [ ] Side panel: Controls (examples with descriptions, blank option last, Step / Step &lt;unit&gt; / Run-Pause / Reset, Speed 1–5), What is happening? (phase indicator + live explanation), Step log, optional reference, Things to try.
+- [ ] Side panel: Controls (examples with descriptions, blank option last, Step / Step &lt;unit&gt; / Run-Pause / Reset, Reload example, Speed 1–5), What is happening? (phase indicator + live explanation), Step log, optional reference, Things to try.
 - [ ] Each phase highlights the parts in use, explains itself with real values and adds a log line.
-- [ ] Editing locks once running and Reset unlocks it. Changes before running take effect straight away.
+- [ ] Editing locks once running. Reset unlocks it and returns to the start of the run with edits kept. Reload example discards edits after asking. Changes before running take effect straight away.
 - [ ] Invalid set-ups give a clear message that says how to fix them. Runtime problems are explained in terms of the topic. Endless runs pause.
 - [ ] Revision notes and 8 to 10 exam-style questions with marks, hidden answers, at least two questions that use the simulator, and at least one auto-checked question.
 - [ ] Shared colour tokens, fonts and components.
