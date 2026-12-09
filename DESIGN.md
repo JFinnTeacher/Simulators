@@ -133,7 +133,7 @@ This is the core of every simulator.
 - **Validate the set-up as it is typed.** Show errors (red, block running) and warnings (amber, allowed) in a `.msgs` list under the editor, and mark the bad rows. Messages say how to fix the problem.
 - **Guard against endless runs.** Pause **Run** after a step limit (for example 500) with a message that the program may never end, and let the student continue.
 - **Waiting for input.** If the model needs input mid-run, pause, explain what to do, focus the input field, and carry on in the same mode (Step, Step unit or Run) once input arrives.
-- **Finishing.** Say clearly that it has finished, show the result (output, final tape) and tell the student to press **Reset** to run it again.
+- **Finishing.** Say clearly that it has finished, show the result (output, final tape) and tell the student what to do next: press **Reset** to run it again, or **Reload example** to go back to the original. If it stopped because of a problem, say to press **Reset**, fix the set-up and run it again.
 
 ---
 
@@ -280,7 +280,7 @@ All the text students see (labels, hints, explanations, notes and questions) fol
 - [ ] Side panel: Controls (examples with descriptions, blank option last, Step / Step &lt;unit&gt; / Run-Pause / Reset, Reload example, Speed 1–5), What is happening? (phase indicator + live explanation), Step log, optional reference, Things to try.
 - [ ] Each phase highlights the parts in use, explains itself with real values and adds a log line.
 - [ ] Editing locks once running. Reset unlocks it and returns to the start of the run with edits kept. Reload example discards edits after asking. Changes before running take effect straight away.
-- [ ] Invalid set-ups give a clear message that says how to fix them. Runtime problems are explained in terms of the topic. Endless runs pause.
+- [ ] Invalid set-ups give a clear message that says how to fix them. Runtime problems are explained in terms of the topic. Endless runs pause. Finishing messages show the result and say to press **Reset** or **Reload example**.
 - [ ] Revision notes and 8 to 10 exam-style questions with marks, hidden answers, at least two questions that use the simulator, and at least one auto-checked question.
 - [ ] Shared colour tokens, fonts and components.
 - [ ] Keyboard, touch, `aria-live`, not colour alone, reduced motion.
