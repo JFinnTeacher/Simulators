@@ -10,7 +10,7 @@
     --system-border: #2a5d84;
     --device-border: #3f6b2a;
     --active: #e8590c;
-    --active-text: #c2410c;
+    --active-text: #b93e0b;
     --state-on: #1f3b6e;
     --ink: #1d2733;
     --muted: #5b6875;
@@ -58,7 +58,7 @@
   button.small { font-size: 0.85rem; padding: 4px 8px; }
   input, select { font-size: 0.95rem; }
   input[type="text"], input[type="number"] { padding: 4px 6px; border: 1px solid #8a97a6; border-radius: 4px; }
-  input:disabled, select:disabled { background: #f1f3f5; color: #6b7682; }
+  input:disabled, select:disabled { background: #f1f3f5; color: var(--muted); }
   label { font-size: 0.9rem; font-weight: 600; }
 
   /* ---------- Tape ---------- */
@@ -76,7 +76,7 @@
     font-family: Consolas, "Courier New", monospace; font-size: 1.55rem; font-weight: 700; color: var(--ink);
   }
   .tcell.first { border-left: 2px solid #4a5560; }
-  .tcell.blank { color: #98a3ae; font-weight: 400; }
+  .tcell.blank { color: var(--muted); font-weight: 400; }
   .tcell.ell { border-left: none; border-right: none; color: var(--muted); font-weight: 400; background: transparent; }
   button.tcell:hover:not(:disabled) { background: #eef5fb; }
   button.tcell:disabled { opacity: 1; cursor: default; }
@@ -188,7 +188,7 @@
     border: 2px solid #8a97a6; border-left: none; font-family: Consolas, "Courier New", monospace; font-size: 0.95rem;
   }
   .mtape span:first-child { border-left: 2px solid #8a97a6; }
-  .mtape span.b { color: #a3adb7; }
+  .mtape span.b { color: var(--muted); }
   .mtape span.h { background: #ffe8d6; font-weight: 700; }
   .mtape span.h::after { content: "\25B2"; position: absolute; left: 0; right: 0; top: 24px; font-size: 0.7rem; color: var(--state-on); }
   .srow.final .slbl { color: var(--device-border); font-weight: 700; }
