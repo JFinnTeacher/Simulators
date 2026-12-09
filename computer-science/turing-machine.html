@@ -347,6 +347,7 @@
         <button type="button" id="btn-add-rule">+ Add rule</button>
       </div>
       <ul class="msgs" id="table-msgs" aria-live="polite"></ul>
+      <p class="hint">Each row is one rule: when the machine is in the <b>current state</b> and the head <b>reads</b> this symbol, it writes, moves the head and changes to the <b>next state</b>. Type a state name or choose one from the list. Problems with the rules are shown above in red, and things to check in amber.</p>
     </div>
 
     <!-- Summary -->
@@ -457,6 +458,14 @@
       <tr><td>S1</td><td>1</td><td>0</td><td>Right</td><td>S1</td></tr>
     </table>
     <p>On a diagram this is an arrow from S1 back to S1, labelled <code>(1, 0, R)</code>. In words: <i>when in state S1 <u>and</u> the symbol being read is 1, write 0, move right and stay in state S1.</i></p>
+
+    <h3>In this simulator</h3>
+    <ul>
+      <li>The <b>tape</b> card shows the tape and the read/write head. The current state is shown beside it.</li>
+      <li>The <b>controller</b> is the set of rules. You can see the same rules as a <b>state transition table</b> and as a <b>state transition diagram</b>.</li>
+      <li><b>Step</b> goes through the four actions of a transition one at a time: Read, Write, Move, Update.</li>
+      <li>The <b>tape summary</b> works like a trace table: it shows the tape, the head and the state after every transition.</li>
+    </ul>
 
     <h3>Why Turing machines matter</h3>
     <ul>
@@ -1423,6 +1432,9 @@
   function haltNow(kind, html) {
     sim.halted = true;
     sim.haltKind = kind;
+    html += kind === "halt"
+      ? " Press <b>Reset</b> to run it again, or <b>Reload example</b> to go back to the original machine."
+      : " Press <b>Reset</b>, add or fix a rule, then run it again.";
     say(html, kind === "halt" ? "done" : "error");
     log("end", kind === "halt"
       ? `Halted in ${esc(sim.state)}. Output: ${outputString()}`
