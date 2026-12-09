@@ -294,6 +294,11 @@
         <button type="button" class="tool" data-n="2">3 colours<small>+ tolerance (4-band)</small></button>
         <button type="button" class="tool" data-n="3">4 colours<small>+ tolerance (5-band)</small></button>
       </div>
+      <div class="seg-label" id="mstyle-label">Show the multiplier band as</div>
+      <div class="seg" role="group" aria-labelledby="mstyle-label">
+        <button type="button" class="tool" data-z="0">Multiplier<small>red = ×100</small></button>
+        <button type="button" class="tool" data-z="1">Number of zeros<small>red = 2 zeros</small></button>
+      </div>
       <label for="example">Example</label>
       <select id="example"></select>
       <div class="prog-desc" id="ex-desc"></div>
@@ -415,7 +420,7 @@
     <ol>
       <li>Hold the resistor with the <b>tolerance band</b> (set apart, often gold or silver) on the right.</li>
       <li>The first bands are <b>digits</b>. Write down the number for each colour.</li>
-      <li>The next band is the <b>multiplier</b>. It tells you how many zeros to add after the digits. Gold means ×0.1 and silver means ×0.01.</li>
+      <li>The next band is the <b>multiplier</b>. It tells you how many zeros to add after the digits. Gold means ×0.1 and silver means ×0.01.<br>Some people call this band the <b>number of zeros</b> band. Both ways give the same answer: red means <b>×100</b>, which is the same as <b>adding 2 zeros</b>. Gold means divide by 10, and silver means divide by 100.</li>
       <li>The last band is the <b>tolerance</b>.</li>
     </ol>
     <p><i>Example:</i> yellow, violet, red, gold = 4, 7, then ×100 = 4,700 Ω = <b>4.7 kΩ ±5%</b>.</p>
@@ -515,7 +520,7 @@
 
     <div class="q">
       <div class="qtext"><b>9.</b> <span class="sim-tag">Check in the simulator</span> Choose <b>Value → colours</b> and <b>3 colours</b>, then type <b>4.75 kΩ</b>.<br>(i) Explain why the simulator can't show this value.<br>(ii) Explain how a 5-band resistor solves the problem. <span class="marks">[2 marks]</span></div>
-      <details><summary>Show answer</summary><div>(i) 4.75 kΩ = 4,750 Ω needs three digits (4, 7 and 5), but a 4-band resistor only has two digit bands.<br>(ii) A 5-band resistor has three digit bands: yellow (4), violet (7), green (5), then a brown multiplier (×10). 475 × 10 = 4,750 Ω.</div></details>
+      <details><summary>Show answer</summary><div>(i) 4.75 kΩ = 4,750 Ω needs three digits (4, 7 and 5), but a 4-band resistor only has two digit bands.<br>(ii) A 5-band resistor has three digit bands: yellow (4), violet (7), green (5), then a brown multiplier (×10, or add 1 zero). 475 × 10 = 4,750 Ω.</div></details>
     </div>
 
     <div class="q">
@@ -541,8 +546,8 @@
     $("q1-check").addEventListener("click", () => {
       const v = $("q1v").value, t = $("q1t").value, fb = $("q1-feedback");
       if (!v || !t) return show(fb, "Choose an answer for both (a) and (b).", false);
-      if (v === "330" && t === "5") return show(fb, "Correct! Orange (3), orange (3), then brown (×10): 33 × 10 = 330 Ω. Gold is ±5%.", true);
-      if (v === "33") return show(fb, "Nearly: 33 is only the two digits. Brown is the multiplier, ×10, so multiply 33 by 10." + (t === "5" ? "" : " Check the tolerance too."), false);
+      if (v === "330" && t === "5") return show(fb, "Correct! Orange (3), orange (3), then brown (×10, or add 1 zero): 330 Ω. Gold is ±5%.", true);
+      if (v === "33") return show(fb, "Nearly: 33 is only the two digits. Brown is the multiplier band: ×10, or add 1 zero. So 33 becomes 330." + (t === "5" ? "" : " Check the tolerance too."), false);
       const right = (v === "330") + (t === "5");
       show(fb, `${right} out of 2 correct. The first two bands are the digits, the third is the multiplier and the fourth is the tolerance. Try it in the simulator.`, false);
     });
@@ -553,7 +558,7 @@
       const fb = $("q2-feedback");
       if (got.some(g => !g)) return show(fb, "Choose a colour for all four bands.", false);
       const right = got.filter((g, i) => g === ans[i]).length;
-      if (right === 4) return show(fb, "Correct! 10 kΩ = 10,000 Ω = 10 × 1,000. Brown (1), black (0), orange (×1,000), silver (±10%).", true);
+      if (right === 4) return show(fb, "Correct! 10 kΩ = 10,000 Ω = 10 × 1,000. Brown (1), black (0), orange (×1,000, or add 3 zeros), silver (±10%).", true);
       if (got[0] === "Brown" && got[1] === "Black" && got[2] === "Red")
         return show(fb, "Nearly: brown, black, red is 10 × 100 = 1,000 Ω (1 kΩ). 10,000 Ω needs one more zero after the 10." + (got[3] === "Silver" ? "" : " Check the tolerance too."), false);
       if (right === 3 && got[3] === "Gold") return show(fb, "Nearly: gold is ±5%. Which colour is ±10%?", false);
@@ -646,8 +651,14 @@
   const multLong = e => e >= 0 ? "×" + numStr(10 ** e) : e === -1 ? "×0.1" : "×0.01";
   const multShort = e => e >= 0 ? "×" + ["1", "10", "100", "1k", "10k", "100k", "1M", "10M", "100M", "1G"][e] : multLong(e);
   const tolStr = k => "±" + C[k].tol + "%";
+  // The multiplier band can be taught as a multiplier (×100) or as a number of zeros (2)
+  const multCell = e => !cfg.zeros ? multShort(e) : e >= 0 ? String(e) : e === -1 ? "÷10" : "÷100";
+  const multVal = e => !cfg.zeros ? multLong(e) : e >= 0 ? `${e} zero${e === 1 ? "" : "s"}` : e === -1 ? "÷10" : "÷100";
+  const multTitle = () => cfg.zeros ? "Zeros" : "Multiplier";
+  const multHead = () => cfg.zeros ? "Number of zeros" : "Multiplier";
+  const zeroStr = e => `${e} zero${e === 1 ? "" : "s"}`;
   const role = b => b < cfg.n ? "digit" : b === cfg.n ? "mult" : "tol";
-  const roleName = b => b < cfg.n ? `digit ${b + 1}` : b === cfg.n ? "multiplier" : "tolerance";
+  const roleName = b => b < cfg.n ? `digit ${b + 1}` : b === cfg.n ? (cfg.zeros ? "number of zeros" : "multiplier") : "tolerance";
   const validFor = (k, r) => r === "digit" ? C[k].digit !== undefined : r === "mult" ? C[k].mult !== undefined : C[k].tol !== undefined;
   function listWords(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 
@@ -727,9 +738,9 @@
               (can3 ? `Switch to <b>4 colours</b>, or round it. ` : `Round it to ${WORDS[n]} digits. `) +
               `The nearest standard size is <b>${fmtOhms(near)}</b>.`);
           } else if (enc.why === "small") {
-            errs.push(`${esc(fmtOhms(ohms))} is too small for the colour code. The smallest multiplier is silver (×0.01), so the smallest value is <b>${n === 2 ? "0.1 Ω" : "1 Ω"}</b>.`);
+            errs.push(`${esc(fmtOhms(ohms))} is too small for the colour code. The colour code can't go lower than silver (${multVal(-2)}), so the smallest value is <b>${n === 2 ? "0.1 Ω" : "1 Ω"}</b>.`);
           } else {
-            errs.push(`${esc(fmtOhms(ohms))} is too big for the colour code. The biggest multiplier is white (×1,000,000,000).`);
+            errs.push(`${esc(fmtOhms(ohms))} is too big for the colour code. The colour code can't go higher than white (${multVal(9)}).`);
           }
         } else { digits = enc.digits; mult = enc.mult; }
       }
@@ -771,14 +782,21 @@
         });
       });
       const mN = C[a.mult].name;
-      let mt = `Band ${n + 1} is the <b>multiplier</b>. It is <b>${lc(a.mult)}</b>, which means <b>${multLong(e)}</b>. `;
-      if (e > 0) mt += `Multiply the digits by it: <b>${D} ${multLong(e)} = ${numStr(ohms)} Ω</b>. A quick way: ${lc(a.mult)} is ${e}, so add <b>${e} zero${e > 1 ? "s" : ""}</b> after ${D}.`;
+      let mt;
+      if (cfg.zeros) {
+        if (e > 0) mt = `Band ${n + 1} tells you the <b>number of zeros</b>. It is <b>${lc(a.mult)}</b>, which stands for <b>${e}</b>. Write ${zeroStr(e)} after the digits: <b>${D} → ${numStr(ohms)} Ω</b>.`;
+        else if (e === 0) mt = `Band ${n + 1} tells you the <b>number of zeros</b>. It is <b>black</b>, which stands for <b>0</b>, so add no zeros: the value is <b>${D} Ω</b>.`;
+        else mt = `Band ${n + 1} is <b>${lc(a.mult)}</b>. Gold and silver don't add zeros: gold means <b>divide by 10</b> and silver means <b>divide by 100</b>. So <b>${D} ${multVal(e)} = ${numStr(ohms)} Ω</b>.`;
+      } else mt = `Band ${n + 1} is the <b>multiplier</b>. It is <b>${lc(a.mult)}</b>, which means <b>${multLong(e)}</b>. `;
+      if (cfg.zeros) { /* already written */ }
+      else if (e > 0) mt += `Multiply the digits by it: <b>${D} ${multLong(e)} = ${numStr(ohms)} Ω</b>. A quick way: ${lc(a.mult)} is ${e}, so add <b>${e} zero${e > 1 ? "s" : ""}</b> after ${D}.`;
       else if (e === 0) mt += `Multiplying by 1 changes nothing, so the value is <b>${D} Ω</b>. Black is 0, so add no zeros.`;
       else mt += `Multiplying by ${multLong(e).slice(1)} is the same as dividing by ${e === -1 ? "10" : "100"}: <b>${D} ${multLong(e)} = ${numStr(ohms)} Ω</b>.`;
       P.push({
-        label: "Multiplier", band: n, row: a.mult, col: "mult", text: mt,
-        short: `${mN} = ${multLong(e)} → ${numStr(ohms)} Ω`,
-        work: `Band ${n + 1}: <b>${mN}</b> = ${multLong(e)} <span class="mono">→ ${D} ${multLong(e)} = ${numStr(ohms)} Ω</span>`
+        label: multTitle(), band: n, row: a.mult, col: "mult", text: mt,
+        short: `${mN} = ${multVal(e)} → ${numStr(ohms)} Ω`,
+        work: `Band ${n + 1}: <b>${mN}</b> = ${multVal(e)} <span class="mono">→ ` +
+          (cfg.zeros && e >= 0 ? `${D}<b>${"0".repeat(e)}</b> Ω` : `${D} ${multVal(e)} = ${numStr(ohms)} Ω`) + `</span>`
       });
       const tt = (a.tol === "none"
         ? `There is <b>no tolerance band</b>. No band means <b>±20%</b>. `
@@ -805,7 +823,7 @@
       let ot = cfg.unit === 1
         ? `The value is already in ohms: <b>${numStr(ohms)} Ω</b>. `
         : `First write the value in ohms. 1 ${uName} = ${numStr(cfg.unit)} Ω, so <b>${v} ${uName} = ${v} × ${numStr(cfg.unit)} = ${numStr(ohms)} Ω</b>. `;
-      ot += `With <b>${n === 2 ? 3 : 4} colours</b> there are ${WORDS[n]} digit bands, so the digits are <b>${Dstr}</b>. The multiplier band does the rest.`;
+      ot += `With <b>${n === 2 ? 3 : 4} colours</b> there are ${WORDS[n]} digit bands, so the digits are <b>${Dstr}</b>. ${cfg.zeros ? "The next band says how many zeros come after them." : "The multiplier band does the rest."}`;
       P.push({
         label: "Ohms", band: null, target: "value", text: ot,
         short: `${v} ${uName} = ${numStr(ohms)} Ω`,
@@ -820,13 +838,20 @@
         });
       });
       let mt;
-      if (e > 0) mt = `Now the <b>multiplier</b>. ${numStr(ohms)} is ${Dstr} with <b>${e} zero${e > 1 ? "s" : ""}</b> after it, so ${numStr(ohms)} = ${Dstr} ${multLong(e)}. In the colour code, ${multLong(e)} is <b>${lc(a.mult)}</b>, so band ${n + 1} is ${lc(a.mult)}.`;
+      if (cfg.zeros) {
+        if (e > 0) mt = `Now count the <b>zeros</b>. ${numStr(ohms)} is ${Dstr} with <b>${zeroStr(e)}</b> after it. In the colour code, ${e} is <b>${lc(a.mult)}</b>, so band ${n + 1} is ${lc(a.mult)}.`;
+        else if (e === 0) mt = `Now count the <b>zeros</b>. ${numStr(ohms)} is just ${Dstr}, with no zeros after it. In the colour code, 0 is <b>black</b>, so band ${n + 1} is black.`;
+        else mt = `Now the <b>zeros</b> band. ${numStr(ohms)} is smaller than ${Dstr}, so instead of adding zeros we divide by ${e === -1 ? "10" : "100"}: ${Dstr} ${multVal(e)} = ${numStr(ohms)}. Divide by 10 is <b>gold</b> and divide by 100 is <b>silver</b>, so band ${n + 1} is ${lc(a.mult)}.`;
+      }
+      else if (e > 0) mt = `Now the <b>multiplier</b>. ${numStr(ohms)} is ${Dstr} with <b>${e} zero${e > 1 ? "s" : ""}</b> after it, so ${numStr(ohms)} = ${Dstr} ${multLong(e)}. In the colour code, ${multLong(e)} is <b>${lc(a.mult)}</b>, so band ${n + 1} is ${lc(a.mult)}.`;
       else if (e === 0) mt = `Now the <b>multiplier</b>. ${numStr(ohms)} is just ${Dstr}, with no zeros after it, so the multiplier is ×1. In the colour code, ×1 is <b>black</b>, so band ${n + 1} is black.`;
       else mt = `Now the <b>multiplier</b>. ${numStr(ohms)} is smaller than ${Dstr}, so we divide by ${e === -1 ? "10" : "100"}: ${Dstr} ${multLong(e)} = ${numStr(ohms)}. In the colour code, ${multLong(e)} is <b>${lc(a.mult)}</b>, so band ${n + 1} is ${lc(a.mult)}.`;
       P.push({
-        label: "Multiplier", band: n, row: a.mult, col: "mult", text: mt,
-        short: `${multLong(e)} = ${C[a.mult].name}`,
-        work: `<span class="mono">${Dstr} ${multLong(e)} = ${numStr(ohms)}</span> → band ${n + 1} is <b>${C[a.mult].name}</b>`
+        label: multTitle(), band: n, row: a.mult, col: "mult", text: mt,
+        short: `${multVal(e)} = ${C[a.mult].name}`,
+        work: (cfg.zeros && e >= 0
+          ? `<span class="mono">${Dstr}<b>${"0".repeat(e)}</b></span>: ${zeroStr(e)}`
+          : `<span class="mono">${Dstr} ${multVal(e)} = ${numStr(ohms)}</span>`) + ` → band ${n + 1} is <b>${C[a.mult].name}</b>`
       });
       const tt = a.tol === "none"
         ? `You chose <b>±20%</b>. A ±20% resistor has <b>no tolerance band</b>, so the space on the right is left empty.`
@@ -866,6 +891,10 @@
       const on = b.dataset.mode === cfg.mode;
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     });
+    document.querySelectorAll("[data-z]").forEach(b => {
+      const on = (b.dataset.z === "1") === cfg.zeros;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
     document.querySelectorAll("[data-n]").forEach(b => {
       const on = +b.dataset.n === cfg.n;
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
@@ -876,7 +905,7 @@
       : "Type a value, then choose its unit and tolerance. The colour bands are worked out for you. Tick <b>Hide the answer</b> to work them out yourself first.";
     $("table-hint").innerHTML = cfg.mode === "read"
       ? "Click a colour in the table to use it for the band you are changing. The shaded column is the one that band uses."
-      : "Find each digit in the <b>Digit</b> column, the multiplier in the <b>Multiplier</b> column and the tolerance in the <b>Tolerance</b> column.";
+      : `Find each digit in the <b>Digit</b> column, the ${cfg.zeros ? "number of zeros" : "multiplier"} in the <b>${multHead()}</b> column and the tolerance in the <b>Tolerance</b> column.`;
   }
 
   // Which bands are shown in Value → colours mode when the answer is hidden
@@ -930,7 +959,7 @@
     keys.forEach((k, b) => {
       const c = xs[b];
       const nm = !k || !show(b) ? "?" : C[k].name;
-      const rl = b < n ? `Digit ${b + 1}` : b === n ? "Multiplier" : "Tolerance";
+      const rl = b < n ? `Digit ${b + 1}` : b === n ? multTitle() : "Tolerance";
       const labels = `<text class="lbl-name" x="${c}" y="182" text-anchor="middle">${nm}</text><text class="lbl-role" x="${c}" y="200" text-anchor="middle">${rl}</text>`;
       if (cfg.mode === "read") {
         const aria = `Band ${b + 1}, ${roleName(b)}: ${nm === "?" ? "no colour chosen" : nm}.` + (editable ? " Press Enter to change it." : "");
@@ -990,7 +1019,7 @@
       ? "Press <b>Reset</b> to change the colours."
       : `Choose a colour for <b>band ${b + 1}</b> (${roleName(b)}):`;
     $("palette").innerHTML = ORDER.filter(k => validFor(k, r)).map(k => {
-      const v = r === "digit" ? C[k].digit : r === "mult" ? multShort(C[k].mult) : tolStr(k);
+      const v = r === "digit" ? C[k].digit : r === "mult" ? multCell(C[k].mult) : tolStr(k);
       const sw = k === "none" ? `<span class="sw none"></span>` : `<span class="sw" style="background:${C[k].sw}"></span>`;
       return `<button type="button" data-k="${k}" aria-pressed="${k === now}"${locked ? " disabled" : ""}>${sw}<span>${C[k].name}</span><span class="pv">${v}</span></button>`;
     }).join("");
@@ -1007,7 +1036,7 @@
     const onCol = cur && cur.col ? cur.col : selCol;
     const tag = c => (selCol === c && !cur) ? `<span class="col-tag">▼ band ${cfg.sel + 1}</span>` : "";
     const cls = c => onCol === c ? ' class="col-on"' : "";
-    let h = `<thead><tr><th scope="col">Colour</th><th scope="col"${cls("digit")}>Digit${tag("digit")}</th><th scope="col"${cls("mult")}>Multiplier${tag("mult")}</th><th scope="col"${cls("tol")}>Tolerance${tag("tol")}</th></tr></thead><tbody>`;
+    let h = `<thead><tr><th scope="col">Colour</th><th scope="col"${cls("digit")}>Digit${tag("digit")}</th><th scope="col"${cls("mult")}>${multHead()}${tag("mult")}</th><th scope="col"${cls("tol")}>Tolerance${tag("tol")}</th></tr></thead><tbody>`;
     ORDER.forEach(k => {
       const c = C[k];
       const sw = k === "none" ? `<span class="sw none"></span>` : `<span class="sw" style="background:${c.sw}"></span>`;
@@ -1018,7 +1047,7 @@
       };
       h += `<tr><td><button type="button" class="crow" data-k="${k}"${read && !locked ? "" : " disabled"} aria-label="${c.name}${read && !locked ? `: use for band ${cfg.sel + 1}` : ""}">${sw}${c.name}</button></td>` +
         cell("digit", c.digit) +
-        cell("mult", c.mult === undefined ? undefined : multShort(c.mult)) +
+        cell("mult", c.mult === undefined ? undefined : multCell(c.mult)) +
         cell("tol", c.tol === undefined ? undefined : "±" + c.tol + "%") + "</tr>";
     });
     $("ctable").innerHTML = h + "</tbody>";
@@ -1043,8 +1072,8 @@
     const n = cfg.n;
     const labels = P.length ? P.map(p => p.label)
       : cfg.mode === "read"
-        ? [...Array(n)].map((_, i) => `Band ${i + 1}`).concat(["Multiplier", "Tolerance", "Value"])
-        : ["Ohms", ...[...Array(n)].map((_, i) => `Band ${i + 1}`), "Multiplier", "Tolerance"];
+        ? [...Array(n)].map((_, i) => `Band ${i + 1}`).concat([multTitle(), "Tolerance", "Value"])
+        : ["Ohms", ...[...Array(n)].map((_, i) => `Band ${i + 1}`), multTitle(), "Tolerance"];
     $("phases").innerHTML = labels.map((l, i) => {
       const st = i < sim.pos - 1 ? "done" : i === sim.pos - 1 ? "on" : "";
       return (i ? `<span class="parrow" aria-hidden="true">→</span>` : "") +
@@ -1158,9 +1187,9 @@
 
   function loadExample(key) {
     const ex = EXAMPLES[key];
-    const keep = cfg ? { mode: cfg.mode, hide: cfg.hide, n: cfg.n } : { mode: "read", hide: false, n: 2 };
+    const keep = cfg ? { mode: cfg.mode, hide: cfg.hide, n: cfg.n, zeros: cfg.zeros } : { mode: "read", hide: false, n: 2, zeros: false };
     const n = ex.n || keep.n;
-    cfg = { mode: keep.mode, hide: keep.hide, n, sel: 0, digits: [...ex.digits, null, null, null].slice(0, 3), mult: ex.mult, tol: ex.tol, val: "", unit: 1000, mtol: ex.tol || "gold" };
+    cfg = { mode: keep.mode, hide: keep.hide, zeros: keep.zeros, n, sel: 0, digits: [...ex.digits, null, null, null].slice(0, 3), mult: ex.mult, tol: ex.tol, val: "", unit: 1000, mtol: ex.tol || "gold" };
     if (ex.mult) setValueFrom(times(parseInt(ex.digits.map(k => C[k].digit).join(""), 10), C[ex.mult].mult));
     loadedKey = key;
     $("example").value = key;
@@ -1195,12 +1224,12 @@
         cfg.digits = [...enc.digits, null, null, null].slice(0, 3);
         cfg.mult = enc.mult;
         msg = `The same <b>${fmtOhms(a.ohms)}</b> resistor with ${n === 2 ? 3 : 4} colours is <b>${[...enc.digits, enc.mult].map(lc).join(", ")}</b>, then the tolerance band.` +
-          (n === 3 ? " There is an extra digit band, so the multiplier has one less zero to add." : " There is one less digit band, so the multiplier adds one more zero.");
+          (n === 3 ? " There is an extra digit band, so one less zero is added after the digits." : " There is one less digit band, so one more zero is added after the digits.");
         if (n === 3 && ["gold", "silver"].includes(cfg.tol)) msg += " Precision 5-band resistors usually have a brown (±1%) or red (±2%) tolerance band.";
       } else {
         cfg.digits = [null, null, null];
         cfg.mult = null;
-        msg = `<b>${fmtOhms(a.ohms)}</b> can't be shown with ${n === 2 ? "3" : "4"} colours, because it needs ${n === 2 ? "three digits" : "a smaller multiplier than silver"}. The colour bands have been cleared: choose new ones.`;
+        msg = `<b>${fmtOhms(a.ohms)}</b> can't be shown with ${n === 2 ? "3" : "4"} colours, because it ${n === 2 ? "needs " : ""}${n === 2 ? "three digits" : "is too small for 4 colours"}. The colour bands have been cleared: choose new ones.`;
       }
     } else if (cfg.mode === "read") {
       cfg.digits = cfg.digits.map((k, i) => i < Math.min(n, cfg.n) ? k : null);
@@ -1222,8 +1251,8 @@
     let why;
     if (r === "digit") why = k === "none"
       ? "Every digit band needs a colour."
-      : `${nm} has no digit value. Gold and silver are only used for the multiplier and the tolerance, so they never come first. If you see gold or silver at one end, that end is the right-hand end.`;
-    else if (r === "mult") why = "The multiplier band always needs a colour.";
+      : `${nm} has no digit value. Gold and silver are only used for the ${cfg.zeros ? "number of zeros" : "multiplier"} band and the tolerance band, so they never come first. If you see gold or silver at one end, that end is the right-hand end.`;
+    else if (r === "mult") why = `The ${roleName(b)} band always needs a colour.`;
     else why = `${nm} is not used for tolerance. 4-band resistors usually have gold (±5%) or silver (±10%). 5-band precision resistors usually have brown (±1%) or red (±2%).`;
     return `<b>${nm}</b> can't be used for band ${b + 1} (${roleName(b)}). ${why}`;
   }
@@ -1233,7 +1262,7 @@
     const b = cfg.sel;
     if (!validFor(k, role(b))) { explain(whyNot(k, b), "error"); return; }
     setBand(b, k);
-    const v = role(b) === "digit" ? `the digit <b>${C[k].digit}</b>` : role(b) === "mult" ? `<b>${multLong(C[k].mult)}</b>` : `<b>${tolStr(k)}</b>`;
+    const v = role(b) === "digit" ? `the digit <b>${C[k].digit}</b>` : role(b) === "mult" ? `<b>${multVal(C[k].mult)}</b>` : `<b>${tolStr(k)}</b>`;
     const from = b;
     if (cfg.sel < cfg.n + 1) cfg.sel++;
     render();
@@ -1257,6 +1286,18 @@
   $("hide").addEventListener("change", e => { cfg.hide = e.target.checked; if (sim.pos === 0) explainIdle(); render(); });
   document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { stop(); setMode(b.dataset.mode); }));
   document.querySelectorAll("[data-n]").forEach(b => b.addEventListener("click", () => { stop(); setCount(+b.dataset.n); }));
+  // Changing how the band is described doesn't change the resistor, so the run carries on
+  document.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
+    cfg.zeros = b.dataset.z === "1";
+    render();
+    if (sim.pos === 0) explain(cfg.zeros
+      ? "The multiplier band is now shown as the <b>number of zeros</b> to write after the digits. Red means add 2 zeros, which is the same as ×100."
+      : "The multiplier band is now shown as a <b>multiplier</b>. Red means ×100, which is the same as adding 2 zeros.");
+    else {
+      const ph = buildPhases(analyse())[sim.pos - 1];
+      if (ph) explain(ph.text, $("explain").className.includes("done") ? "done" : "");
+    }
+  }));
 
   $("val").addEventListener("input", e => { cfg.val = e.target.value; render(); explainIdle(); });
   $("unit").addEventListener("change", e => { cfg.unit = +e.target.value; render(); explainIdle(); });

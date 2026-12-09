@@ -129,6 +129,7 @@ Some topics are a conversion rather than a running process, such as reading the 
 - **Hide the answer.** A *Hide the answer until I step through it* check box hides the result (and in the reverse direction, each part until its step) so students can predict first.
 - **Pick, then choose.** Click a part of the model to select it (dashed outline and ▼), then choose its value from a palette of buttons under the model, or from the reference table. Only the values valid for that part are offered. The table shades the column the selected part uses. Choosing an invalid value from the table explains why it can't be used. Selection moves on to the next part after each choice.
 - **Reference table in the main area.** When the table is the thing students learn to use (such as the colour code table), put it in the main area, not in a collapsed side card, and outline the cell used in each step.
+- **Taught two ways.** When teachers explain the same idea in two ways, add a `.tool` toggle in Controls so students see the way they were taught, such as showing the multiplier band as *Multiplier* (red = ×100) or *Number of zeros* (red = 2 zeros). It changes the labels, table, palette, explanations and working, but not the set-up, so it does not reset the run. Revision notes and exam answers mention both ways.
 - **Working out.** A *Working out* card is the trace view: one line per step, built up as the student steps, with the current line outlined.
 
 ---
