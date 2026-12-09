@@ -23,7 +23,7 @@ Simulators that link to the LC CS specification, across its three strands: *Prac
 
 | Simulator | Topic / Learning Outcome | Description |
 |-----------|--------------------------|-------------|
-| [Von Neumann Architecture](computer-science/von-neumann-architecture.html) | Computer systems: CPU architecture and the fetch-decode-execute cycle | Shows step by step how the control unit, ALU, registers, bus and memory work together to run a small program, with instructions and data stored in the same memory. Includes input and output devices, editable memory and a choice of sample programs. |
+| [Von Neumann Architecture](computer-science/von-neumann-architecture.html) | Computer systems: CPU architecture and the fetch-decode-execute cycle | Shows step by step how the control unit, ALU, registers, bus and memory work together to run a small program, with instructions and data stored in the same memory. Includes input and output devices, editable memory and a choice of sample programs, with a blank memory for writing your own. If a memory entry isn't valid, the simulator explains why. It warns when a program has no `HLT`, and it pauses a program that may be stuck in an endless loop. When the program stops, it shows the result. Includes revision notes and exam-style questions. |
 | [Turing Machine](computer-science/turing-machine.html) | Computational thinking: Turing machines, states, transitions and computability | Students set up the input tape, the head position and a state transition table, then watch the machine run. Each transition is broken into Read, Write, Move and Update, with an explanation for each part. A state transition diagram is drawn from the table and highlights the current state and the rule in use. Students can also build the machine on the diagram: add, move and rename states, set the start and halting states, and draw arrows (including loops) with their rules. The diagram and the table update each other. A tape summary shows each step, like a trace table. Includes two worked examples (unary increment, and a binary machine laid out like an exam diagram), a blank machine for building your own, revision notes and exam-style questions. |
 
 ### Leaving Certificate Engineering
@@ -45,6 +45,8 @@ More subjects will be added here as new ideas come up.
 ```
 Simulators/
 ├── README.md
+├── DESIGN.md          design guide for every simulator
+├── CLAUDE.md          points Claude Code to the design guide
 ├── computer-science/
 │   └── <simulator-name>.html
 ├── engineering/
@@ -68,6 +70,21 @@ Each subject has its own folder, and each simulator is one HTML file named in lo
 **Online**
 
 The simulators are being added to [Practical Teacher](https://www.practical-teacher.com), where you can use them in your browser without downloading anything.
+
+**Controls**
+
+Every simulator has the same controls:
+
+| Control | What it does |
+|---------|--------------|
+| **Step** | Shows one part of the process, such as Fetch or Decode, or Read or Write |
+| **Step instruction** / **Step transition** | Carries out one whole unit, such as an instruction or a transition |
+| **Run** / **Pause** | Runs the simulator at the chosen speed, and pauses it |
+| **Reset** | Goes back to the start of the run and keeps any changes you made, so you can try it again |
+| **Reload example** | Puts the example back to how it was when it was loaded. Your changes are lost, so it asks you first. |
+| **Speed** | Sets how fast **Run** goes |
+
+You can change the set-up (memory, tape, rules) before the simulator starts. Once it starts, editing is locked until you press **Reset**. Each step is highlighted on the diagram, explained in plain English and added to the step log.
 
 ---
 
