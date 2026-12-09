@@ -517,10 +517,20 @@
   // ---------------- Example machines ----------------
   const EXAMPLES = {
     increment: {
-      name: "Unary increment (from the notes)",
+      name: "Unary increment",
       desc: "Adds 1 to a number written in unary, where 3 is written 111. The head starts on the blank just before the number. It should end with BB1111BB on the tape.",
       tape: "BB111BBB", head: 1, start: "S0", halt: "S2",
       rules: [["S0", "B", "B", "R", "S1"], ["S1", "1", "1", "R", "S1"], ["S1", "B", "1", "R", "S2"]]
+    },
+    binary: {
+      name: "Binary input 0110",
+      desc: "A machine that works on a binary number. The head starts on the left-most digit of 0110 and always moves right. Before you run it, trace it on paper: what is on the tape when it halts in S3, and what has the machine done to the number?",
+      tape: "0110B", head: 0, start: "S0", halt: "S3",
+      rules: [
+        ["S0", "1", "0", "R", "S1"], ["S0", "0", "0", "R", "S2"],
+        ["S1", "1", "1", "R", "S1"], ["S1", "0", "1", "R", "S2"], ["S1", "B", "B", "R", "S3"],
+        ["S2", "0", "0", "R", "S2"], ["S2", "1", "0", "R", "S1"], ["S2", "B", "B", "R", "S3"]
+      ]
     },
     blank: {
       name: "Blank machine (build your own)",
