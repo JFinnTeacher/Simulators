@@ -24,6 +24,7 @@ Simulators that link to the LC CS specification, across its three strands: *Prac
 | Simulator | Topic / Learning Outcome | Description |
 |-----------|--------------------------|-------------|
 | [Von Neumann Architecture](computer-science/von-neumann-architecture.html) | Computer systems: CPU architecture and the fetch-decode-execute cycle | Shows step by step how the control unit, ALU, registers, bus and memory work together to run a small program, with instructions and data stored in the same memory. Includes input and output devices, editable memory and a choice of sample programs. |
+| [Turing Machine](computer-science/turing-machine.html) | Computational thinking: Turing machines, states, transitions and computability | Students set up the input tape, the head position and a state transition table, then watch the machine run. Each transition is broken into Read, Write, Move and Update, with an explanation for each part. A state transition diagram is drawn from the table and highlights the current state and the rule in use. A tape summary shows each step, like a trace table. Includes a worked example (unary increment), a blank machine for building your own, revision notes and exam-style questions. |
 
 ### Leaving Certificate Engineering
 
