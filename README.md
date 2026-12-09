@@ -26,6 +26,14 @@ Simulators that link to the LC CS specification, across its three strands: *Prac
 | [Von Neumann Architecture](computer-science/von-neumann-architecture.html) | Computer systems: CPU architecture and the fetch-decode-execute cycle | Shows how the control unit, ALU, registers, bus and memory work together to fetch, decode and execute a program stored in memory. |
 | [Turing Machine](computer-science/turing-machine.html) | Computational thinking: Turing machines, states, transitions and computability | Shows how a Turing machine's tape, read/write head and controller carry out each transition, using a state transition table and diagram. |
 
+### Junior Cycle Engineering
+
+Simulators for the JC Engineering specification.
+
+| Simulator | Topic / Learning Outcome | Description |
+|-----------|--------------------------|-------------|
+| [Resistor Colour Code](engineering/resistor-colour-code.html) | Electronics: resistors, the resistor colour code, tolerance and preferred values | Shows how the colour bands on 4-band and 5-band resistors give a resistor's value and tolerance, working in both directions: from colours to value and from value to colours. |
+
 ### Leaving Certificate Engineering
 
 Simulators for the LC Engineering specification, covering topics such as materials, processes, mechanisms, electronics and control.

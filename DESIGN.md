@@ -1,6 +1,6 @@
 # Simulator Design Guide
 
-This is the reference for building every new simulator in this repository. It is drawn from the existing simulators, [Von Neumann Architecture](computer-science/von-neumann-architecture.html) and [Turing Machine](computer-science/turing-machine.html). When this guide doesn't cover something, copy what those two files do.
+This is the reference for building every new simulator in this repository. It is drawn from the existing simulators, [Von Neumann Architecture](computer-science/von-neumann-architecture.html), [Turing Machine](computer-science/turing-machine.html) and [Resistor Colour Code](engineering/resistor-colour-code.html). When this guide doesn't cover something, copy what those files do.
 
 ---
 
@@ -22,7 +22,7 @@ Every simulator has four jobs:
 | Rule | Detail |
 |------|--------|
 | One file | All HTML, CSS and JavaScript in one `.html` file. No build step, no libraries, no CDN, no images or fonts to load. Diagrams are inline SVG or HTML/CSS. It must work offline from a USB key. |
-| Location | `<subject>/<simulator-name>.html`, for example `computer-science/turing-machine.html` or `engineering/gear-train.html`. |
+| Location | `<subject>/<simulator-name>.html`, for example `computer-science/turing-machine.html` or `engineering/gear-train.html`. Junior Cycle and Leaving Certificate simulators for the same subject share its folder. |
 | File name | Lowercase words joined with hyphens. |
 | Document head | `<!DOCTYPE html>`, `<html lang="en">`, `<meta charset="UTF-8">`, the viewport meta tag, and `<title>` set to `<Topic> Simulator`. |
 | README | Add a row to the subject's table in [README.md](README.md): name (linked), topic or learning outcome, and a one-sentence general description of what the simulator shows. Instructions for students (controls, how to edit, examples, what to try) belong in the simulator itself, not the README. |
@@ -120,6 +120,17 @@ A collapsed `<details>` card with a numbered list of 5 to 7 tasks that build up 
 - **Add a trace view where it helps.** A summary of the state after each step, like a trace table, lets students compare steps.
 - **Add a `.hint` line under each card** that says how to interact with it ("Click a memory cell to change it…").
 
+### 5.1 Converters and look-up topics
+
+Some topics are a conversion rather than a running process, such as reading the resistor colour code. The same structure still applies, with these patterns (see [Resistor Colour Code](engineering/resistor-colour-code.html)):
+
+- **Both directions.** A two-button `.tool` toggle in Controls switches direction (*Colours → value* / *Value → colours*). Switching carries the current set-up across when it is valid, and says so in the explanation box.
+- **One phase per part.** Each part of the answer (each band) is one **Step**. **Step &lt;unit&gt;** becomes **Step all bands**. No endless-run guard is needed.
+- **Hide the answer.** A *Hide the answer until I step through it* check box hides the result (and in the reverse direction, each part until its step) so students can predict first.
+- **Pick, then choose.** Click a part of the model to select it (dashed outline and ▼), then choose its value from a palette of buttons under the model, or from the reference table. Only the values valid for that part are offered. The table shades the column the selected part uses. Choosing an invalid value from the table explains why it can't be used. Selection moves on to the next part after each choice.
+- **Reference table in the main area.** When the table is the thing students learn to use (such as the colour code table), put it in the main area, not in a collapsed side card, and outline the cell used in each step.
+- **Working out.** A *Working out* card is the trace view: one line per step, built up as the student steps, with the current line outlined.
+
 ---
 
 ## 6. Step-by-step behaviour
@@ -198,7 +209,7 @@ Fixed colours used alongside the tokens:
 
 ### 8.3 Components
 
-- **Header:** `--system-border` bar, white text, `h1` + one-line `p` at 85% opacity, starting with the course and subject, such as "LC Computer Science:" or "LC Engineering:".
+- **Header:** `--system-border` bar, white text, `h1` + one-line `p` at 85% opacity, starting with the course and subject, such as "LC Computer Science:", "LC Engineering:" or "JC Engineering:".
 - **Buttons:** radius 6px, padding 7px 10px. `.primary` is filled `--system-border`. `.small` for toolbars. Disabled buttons drop to 45% opacity with a `not-allowed` cursor.
 - **Toggle tools** (such as Move / Add state / Add arrow) use `.tool.on` (filled) and `aria-pressed`.
 - **Pop-up editors** are positioned next to the pointer inside their card, with a title, a ✕ close button, the fields, a red `.pop-msg` for problems and a **Done** button. Esc closes them.
@@ -265,7 +276,7 @@ Use the same structure in each file so any simulator is easy to read and change.
 
 All the text students see (labels, hints, explanations, notes and questions) follows these rules:
 
-- **Plain English for 16 to 18 year olds.** Short sentences. One idea per sentence. Speak to the student directly ("Press **Step**", "Predict what happens").
+- **Plain English for 16 to 18 year olds** (12 to 15 for Junior Cycle simulators). Short sentences. One idea per sentence. Speak to the student directly ("Press **Step**", "Predict what happens").
 - **Irish/UK spelling:** colour, centre, licence (noun), recognise.
 - **Use the specification's terms** exactly, and define each term the first time it is used.
 - **Name buttons in bold** exactly as they appear: **Step**, **Reset**, **+ Add rule**.
