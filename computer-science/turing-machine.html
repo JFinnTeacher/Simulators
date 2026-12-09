@@ -526,6 +526,7 @@
       name: "Binary input 0110",
       desc: "A machine that works on a binary number. The head starts on the left-most digit of 0110 and always moves right. Before you run it, trace it on paper: what is on the tape when it halts in S3, and what has the machine done to the number?",
       tape: "0110B", head: 0, start: "S0", halt: "S3",
+      layout: { S0: { x: 150, y: 210 }, S1: { x: 380, y: 120 }, S2: { x: 380, y: 300 }, S3: { x: 610, y: 210 } },
       rules: [
         ["S0", "1", "0", "R", "S1"], ["S0", "0", "0", "R", "S2"],
         ["S1", "1", "1", "R", "S1"], ["S1", "0", "1", "R", "S2"], ["S1", "B", "B", "R", "S3"],
@@ -751,10 +752,17 @@
       return;
     }
 
-    const n = states.length, line = n <= 6, pos = {}, idx = {};
+    // An example can give fixed positions so it matches a textbook figure.
+    // They are used only while every state in the machine has a position.
+    const lay = cfg.layout && states.every(s => cfg.layout[s]) ? cfg.layout : null;
+    const n = states.length, line = !lay && n <= 6, pos = {}, idx = {};
     states.forEach((s, i) => { idx[s] = i; });
-    const cx = W / 2, cy = H / 2 + 5;
-    if (line) {
+    let cx = W / 2, cy = H / 2 + 5;
+    if (lay) {
+      states.forEach(s => { pos[s] = { x: lay[s].x, y: lay[s].y }; });
+      cx = states.reduce((a, s) => a + pos[s].x, 0) / n;
+      cy = states.reduce((a, s) => a + pos[s].y, 0) / n;
+    } else if (line) {
       const sp = n > 1 ? Math.min(170, (W - 150) / (n - 1)) : 0;
       const x0 = (W - sp * (n - 1)) / 2 + 15;
       states.forEach((s, i) => { pos[s] = { x: x0 + i * sp, y: 150 }; });
@@ -792,22 +800,27 @@
         const q = pos[e.to];
         const d = Math.hypot(q.x - p.x, q.y - p.y);
         const nrm = { x: -(q.y - p.y) / d, y: (q.x - p.x) / d };
-        let off = 0;
-        if (line) {
+        let off = 0, shift = 0;
+        if (lay) {
+          if (edges.has(e.to + ">" + e.from)) shift = 12;   // two-way pair: parallel straight arrows
+        } else if (line) {
           const i = idx[e.from], j = idx[e.to];
           if (j === i + 1) off = 0;
           else if (j > i) off = 0.22 * d + 10;      // forward skip: curve below
           else off = -(0.38 * d + 30);              // backward: curve below, deeper
         } else off = edges.has(e.to + ">" + e.from) ? 40 : 0;
-        const mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+        const ps = add(p, mul(nrm, shift)), qs = add(q, mul(nrm, shift));
+        const Rs = Math.sqrt(R * R - shift * shift);
+        const mid = { x: (ps.x + qs.x) / 2, y: (ps.y + qs.y) / 2 };
         const c = add(mid, mul(nrm, off));
-        const s = add(p, mul(unit(c.x - p.x, c.y - p.y), R));
-        const t = add(q, mul(unit(c.x - q.x, c.y - q.y), R + 1));
+        const s = add(ps, mul(unit(c.x - ps.x, c.y - ps.y), Rs));
+        const t = add(qs, mul(unit(c.x - qs.x, c.y - qs.y), Rs + 1));
         path = `M${f(s.x)},${f(s.y)} Q${f(c.x)},${f(c.y)} ${f(t.x)},${f(t.y)}`;
         const bm = { x: 0.25 * s.x + 0.5 * c.x + 0.25 * t.x, y: 0.25 * s.y + 0.5 * c.y + 0.25 * t.y };
-        if (off === 0) dir = nrm.y > 0 || (nrm.y === 0 && nrm.x < 0) ? mul(nrm, -1) : nrm;
+        if (lay) dir = nrm.x * (mid.x - cx) + nrm.y * (mid.y - cy) >= 0 ? nrm : mul(nrm, -1);   // label on the outside
+        else if (off === 0) dir = nrm.y > 0 || (nrm.y === 0 && nrm.x < 0) ? mul(nrm, -1) : nrm;
         else dir = unit(nrm.x * off, nrm.y * off);
-        anchor = add(bm, mul(dir, 8));
+        anchor = add(bm, mul(dir, lay && Math.abs(dir.x) < 0.8 ? 16 : 8));
       }
       edgeSvg += `<path d="${path}" class="edge${on ? " on" : ""}" marker-end="url(#${on ? "arr-on" : "arr"})"/>`;
       labelSvgs += labelSvg(anchor, dir, labels);
@@ -1110,7 +1123,7 @@
   function loadExample(key) {
     const ex = EXAMPLES[key];
     cfg = {
-      tape: ex.tape, head: ex.head, start: ex.start, halt: ex.halt,
+      tape: ex.tape, head: ex.head, start: ex.start, halt: ex.halt, layout: ex.layout || null,
       rules: ex.rules.map(([state, read, write, move, next]) => ({ state, read, write, move, next }))
     };
     $("prog-desc").textContent = ex.desc;
