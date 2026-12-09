@@ -30,8 +30,8 @@ Simulators that link to the LC CS specification, across its three strands: *Prac
 
 Simulators for the LC Engineering specification, covering topics such as materials, processes, mechanisms, electronics and control.
 
-| Simulator | Topic | Description |
-|-----------|-------|-------------|
+| Simulator | Topic / Learning Outcome | Description |
+|-----------|--------------------------|-------------|
 | *Coming soon* | | |
 
 ### Other subjects

@@ -37,7 +37,7 @@ Every simulator uses the same three-part layout:
 ```
 ┌───────────────────────────────────────────────────────────────┐
 │ HEADER  <Topic> Simulator                                     │
-│         LC <Subject>: one line saying what students will do   │
+│         <Course Subject>: one line saying what students do    │
 ├─────────────────────────────────────────────┬─────────────────┤
 │ MAIN (flexible width)                       │ SIDE PANEL 370px│
 │                                             │                 │
@@ -196,7 +196,7 @@ Fixed colours used alongside the tokens:
 
 ### 8.3 Components
 
-- **Header:** `--system-border` bar, white text, `h1` + one-line `p` at 85% opacity, starting "LC Computer Science:" (or the subject).
+- **Header:** `--system-border` bar, white text, `h1` + one-line `p` at 85% opacity, starting with the course and subject, such as "LC Computer Science:" or "LC Engineering:".
 - **Buttons:** radius 6px, padding 7px 10px. `.primary` is filled `--system-border`. `.small` for toolbars. Disabled buttons drop to 45% opacity with a `not-allowed` cursor.
 - **Toggle tools** (such as Move / Add state / Add arrow) use `.tool.on` (filled) and `aria-pressed`.
 - **Pop-up editors** are positioned next to the pointer inside their card, with a title, a ✕ close button, the fields, a red `.pop-msg` for problems and a **Done** button. Esc closes them.
@@ -208,6 +208,7 @@ Fixed colours used alongside the tokens:
 - **Mouse, touch and whiteboard.** Use pointer events (`pointerdown/move/up/cancel`) for dragging, with `touch-action: none` on draggable items. Make click targets large.
 - **Keyboard.** Every control is a real `<button>`, `<input>` or `<select>`. Enter submits, Esc cancels, arrow keys move through cells where it makes sense. Typing a value into a selected cell should work.
 - **Screen readers.** `aria-live="polite"` on the explanation, output and feedback. `aria-label` on controls without visible text. Decorative SVG gets `aria-hidden="true"`. Visually hidden table headers use the `.sr` class.
+- **Colour contrast.** Text must have a contrast ratio of at least 4.5:1 against its background (3:1 for large text, and for lines and outlines).
 - **Never colour alone.** Add text or shape as well: a "PC" tag on the memory cell, a double circle for a halting state, bold text for the active rule, a ▲ under the head position.
 - **Reduced motion.** Inside `@media (prefers-reduced-motion: reduce)`, turn off flashes and transitions, and make movement animations near-instant.
 - **Animations must not stall.** Race each animation against a timeout so a paused background tab can't freeze the simulator.
@@ -275,7 +276,7 @@ All the text students see (labels, hints, explanations, notes and questions) fol
 ## 12. Checklist for a new simulator
 
 - [ ] File at `<subject>/<name>.html`, one file, works offline, no console errors.
-- [ ] Header with title and "LC &lt;Subject&gt;: …" subtitle.
+- [ ] Header with title and "&lt;Course Subject&gt;: …" subtitle, such as "LC Computer Science: …".
 - [ ] Main area shows the model as it appears in the textbook and exam papers, with editable set-up and a hint under each card.
 - [ ] Side panel: Controls (examples with descriptions, blank option last, Step / Step &lt;unit&gt; / Run-Pause / Reset, Reload example, Speed 1–5), What is happening? (phase indicator + live explanation), Step log, optional reference, Things to try.
 - [ ] Each phase highlights the parts in use, explains itself with real values and adds a log line.
@@ -283,6 +284,6 @@ All the text students see (labels, hints, explanations, notes and questions) fol
 - [ ] Invalid set-ups give a clear message that says how to fix them. Runtime problems are explained in terms of the topic. Endless runs pause. Finishing messages show the result and say to press **Reset** or **Reload example**.
 - [ ] Revision notes and 8 to 10 exam-style questions with marks, hidden answers, at least two questions that use the simulator, and at least one auto-checked question.
 - [ ] Shared colour tokens, fonts and components.
-- [ ] Keyboard, touch, `aria-live`, not colour alone, reduced motion.
+- [ ] Keyboard, touch, `aria-live`, colour contrast, not colour alone, reduced motion.
 - [ ] Tested at full width and below 1200px; tested by stepping all the way through every example.
 - [ ] README row added with a short general description, then committed and pushed to `main`.
