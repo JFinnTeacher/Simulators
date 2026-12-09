@@ -77,7 +77,7 @@ The simulators are being added to [Practical Teacher](https://www.practical-teac
 
 New simulators should follow these guidelines. The full design guide, covering layout, controls, step-by-step behaviour, revision and exam questions, colours, accessibility and code structure, is in [DESIGN.md](DESIGN.md).
 
-- **One file.** Put all HTML, CSS and JavaScript in a single `.html` file. Avoid external dependencies where possible. If a library is essential, load it from a reliable CDN.
+- **One file.** Put all HTML, CSS and JavaScript in a single `.html` file. Don't use libraries, CDNs or any other external files, so the simulator works offline.
 - **Classroom-ready.** Use clear visuals, large readable text and controls that work with a mouse, touch or an interactive whiteboard.
 - **Linked to the curriculum.** Say which specification topic or learning outcome the simulator supports.
 - **Hands-on.** Students should change inputs and see the results immediately.
