@@ -175,7 +175,8 @@ Define these as CSS custom properties in `:root` and use the same values in ever
 | `--muted` | `#5b6875` | Secondary text, labels, hints, marks |
 | `--system-border` | `#2a5d84` | Header bar, primary buttons, `h3` in revision, log headings |
 | `--system-bg` | `#cfe6f5` | Light blue areas, `.sim-tag` background |
-| `--active` | `#e8590c` | What is happening now: outlines, active rule, lit phase |
+| `--active` | `#e8590c` | What is happening now: outlines, glows, active arrows. Not for text. |
+| `--active-text` | `#c2410c` | Text in the active colour: the lit phase, the active rule label |
 | `--state-on` | `#1f3b6e` | A current state shown filled in (diagram node, read/write head) |
 | `--device-border` | `#3f6b2a` | Green: answer boxes, output, success |
 | `--unit-bg` / `--unit-border` | `#fbf1cf` / `#3a52a3` | Parts inside a system diagram (CPU units) |
@@ -184,7 +185,7 @@ Define these as CSS custom properties in `:root` and use the same values in ever
 Fixed colours used alongside the tokens:
 
 - Active fill `#ffe8d6`, active phase fill `#fff4e6`, change flash `#ffd43b` fading to white.
-- Right `#2b8a3e`, wrong/error `#c92a2a`, error background `#ffe3e3` with text `#a51d1d`, warning background `#fff4e6` with text `#8a4b08`.
+- Right `#2b7a3b` (also the PC tag), wrong/error `#c92a2a`, error background `#ffe3e3` with text `#a51d1d`, warning background `#fff4e6` with text `#8a4b08`.
 - Answer box: `#f1f7ec` with a 4px `--device-border` left border.
 - Button grey `#eef2f6` (hover `#dfe6ee`), border `#8a97a6`. Table header `#eef2f6`, table border `#c4ccd4`.
 

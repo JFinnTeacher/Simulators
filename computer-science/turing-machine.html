@@ -10,6 +10,7 @@
     --system-border: #2a5d84;
     --device-border: #3f6b2a;
     --active: #e8590c;
+    --active-text: #c2410c;
     --state-on: #1f3b6e;
     --ink: #1d2733;
     --muted: #5b6875;
@@ -115,7 +116,7 @@
   .edge { fill: none; stroke: #666; stroke-width: 1.6; }
   .edge.on { stroke: var(--active); stroke-width: 3; }
   .elabel { font-family: Consolas, "Courier New", monospace; font-size: 13px; fill: #444; }
-  .elabel.on { fill: var(--active); font-weight: 700; }
+  .elabel.on { fill: var(--active-text); font-weight: 700; }
   .start-lbl { font-size: 12px; fill: var(--muted); }
   .d-empty { font-size: 15px; fill: var(--muted); }
 
@@ -164,7 +165,7 @@
   table.tt td select { font-family: Consolas, "Courier New", monospace; padding: 3px; }
   table.tt td.num { color: var(--muted); font-size: 0.8rem; width: 34px; }
   table.tt tr.active-row td { background: #ffe8d6; }
-  table.tt tr.active-row td.num { color: var(--active); font-weight: 700; }
+  table.tt tr.active-row td.num { color: var(--active-text); font-weight: 700; }
   table.tt tr.bad td { background: #ffe3e3; }
   .del { padding: 2px 8px; font-size: 0.85rem; }
   .empty-row td { color: var(--muted); font-style: italic; padding: 10px; }
@@ -206,7 +207,7 @@
     flex: 1; text-align: center; padding: 7px 2px; border: 2px solid #8a97a6; border-radius: 8px;
     font-size: 0.88rem; font-weight: 600; background: #fff;
   }
-  .phase.on { background: #fff4e6; color: var(--active); border-color: var(--active); box-shadow: 0 0 10px rgba(232, 89, 12, 0.45); }
+  .phase.on { background: #fff4e6; color: var(--active-text); border-color: var(--active); box-shadow: 0 0 10px rgba(232, 89, 12, 0.45); }
   .phase-arrow { flex: 0 0 auto; padding: 0 3px; color: #555; font-weight: 700; }
   .explain { font-size: 1rem; min-height: 6em; }
   .explain.error { color: #c92a2a; }
@@ -247,7 +248,7 @@
   .check-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
   .check-row input { font-family: Consolas, "Courier New", monospace; letter-spacing: 1px; width: 160px; }
   .feedback { font-size: 0.9rem; font-weight: 600; }
-  .feedback.right { color: #2b8a3e; }
+  .feedback.right { color: #2b7a3b; }
   .feedback.wrong { color: #c92a2a; }
   .mini-tape { font-family: Consolas, "Courier New", monospace; letter-spacing: 3px; }
 

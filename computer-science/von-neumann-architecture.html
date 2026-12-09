@@ -13,6 +13,7 @@
     --device-bg: #cfe8b5;
     --device-border: #3f6b2a;
     --active: #e8590c;
+    --active-text: #c2410c;
     --ink: #1d2733;
     --muted: #5b6875;
     --panel-bg: #ffffff;
@@ -102,9 +103,9 @@
   .cell input.ins { color: var(--unit-border); font-weight: 700; }
   .cell input:hover:not(:disabled), .cell input:focus { border-color: #7b8b9b; background: #fff; }
   .cell input.bad { background: #ffd8d8; }
-  .cell.pc-here { border: 2px solid #2b8a3e; }
+  .cell.pc-here { border: 2px solid #2b7a3b; }
   .cell .pc-tag {
-    position: absolute; top: -9px; right: -4px; background: #2b8a3e; color: #fff; font-size: 0.6rem;
+    position: absolute; top: -9px; right: -4px; background: #2b7a3b; color: #fff; font-size: 0.6rem;
     font-weight: 700; padding: 0 3px; border-radius: 3px;
   }
 
@@ -156,7 +157,7 @@
     display: flex; align-items: center; justify-content: center; flex-direction: column;
     text-align: center; font-size: 0.85rem; line-height: 1.15; z-index: 1;
   }
-  .cbox.on { background: #fff4e6; color: var(--active); border-color: var(--active); font-weight: 700; box-shadow: 0 0 10px rgba(232, 89, 12, 0.5); }
+  .cbox.on { background: #fff4e6; color: var(--active-text); border-color: var(--active); font-weight: 700; box-shadow: 0 0 10px rgba(232, 89, 12, 0.5); }
   .c-fetch { left: 110px; top: 0; }
   .c-decode { left: 220px; top: 108px; }
   .c-execute { left: 0; top: 108px; }
@@ -180,7 +181,7 @@
   .q .sim-tag { display: inline-block; background: var(--system-bg); color: var(--system-border); font-size: 0.72rem; font-weight: 700; padding: 0 6px; border-radius: 8px; margin-right: 4px; }
   .check-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
   .feedback { font-size: 0.9rem; font-weight: 600; }
-  .feedback.right { color: #2b8a3e; }
+  .feedback.right { color: #2b7a3b; }
   .feedback.wrong { color: #c92a2a; }
   .explain { font-size: 1rem; min-height: 4.5em; }
   .explain.error { color: #c92a2a; }
