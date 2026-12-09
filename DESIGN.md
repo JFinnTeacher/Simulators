@@ -25,7 +25,7 @@ Every simulator has four jobs:
 | Location | `<subject>/<simulator-name>.html`, for example `computer-science/turing-machine.html` or `engineering/gear-train.html`. |
 | File name | Lowercase words joined with hyphens. |
 | Document head | `<!DOCTYPE html>`, `<html lang="en">`, `<meta charset="UTF-8">`, the viewport meta tag, and `<title>` set to `<Topic> Simulator`. |
-| README | Add a row to the subject's table in [README.md](README.md): name (linked), topic or learning outcome, and a description of what students can do. |
+| README | Add a row to the subject's table in [README.md](README.md): name (linked), topic or learning outcome, and a one-sentence general description of what the simulator shows. Instructions for students (controls, how to edit, examples, what to try) belong in the simulator itself, not the README. |
 | Publishing | Commit and push to `main`. The simulator is added to the Practical Teacher site separately, through the Teacher-Toolkit repository. |
 
 ---
@@ -285,4 +285,4 @@ All the text students see (labels, hints, explanations, notes and questions) fol
 - [ ] Shared colour tokens, fonts and components.
 - [ ] Keyboard, touch, `aria-live`, not colour alone, reduced motion.
 - [ ] Tested at full width and below 1200px; tested by stepping all the way through every example.
-- [ ] README row added, then committed and pushed to `main`.
+- [ ] README row added with a short general description, then committed and pushed to `main`.
