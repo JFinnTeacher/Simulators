@@ -119,6 +119,40 @@
   .start-lbl { font-size: 12px; fill: var(--muted); }
   .d-empty { font-size: 15px; fill: var(--muted); }
 
+  /* ---------- Diagram builder ---------- */
+  #diagram-card { position: relative; }
+  .builder-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 6px; }
+  .builder-bar .sep { flex: 1; }
+  button.tool.on { background: var(--system-border); color: #fff; border-color: var(--system-border); }
+  .builder-hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 4px; min-height: 1.3em; }
+  .builder-hint.warn { color: #8a4b08; }
+  #diagram .node { cursor: grab; touch-action: none; }
+  #diagram.dragging .node { cursor: grabbing; }
+  #diagram.tool-arrow .node { cursor: crosshair; }
+  #diagram.tool-state { cursor: copy; }
+  #diagram.tool-state .node { cursor: grab; }
+  #diagram .edge-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+  #diagram .elabel { cursor: pointer; }
+  #diagram.locked .node, #diagram.locked .edge-hit, #diagram.locked .elabel { cursor: default; }
+  .node.sel circle { stroke: var(--active); stroke-width: 3.5; }
+  .rubber { fill: none; stroke: var(--active); stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
+  .popup {
+    position: absolute; z-index: 20; width: 300px; background: #fff; border: 1px solid #8a97a6; border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18); padding: 10px 12px; font-size: 0.9rem;
+  }
+  .popup .pop-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .popup .pop-head b { font-size: 1rem; }
+  .popup .pop-x { padding: 0 8px; font-size: 1rem; line-height: 1.4; }
+  .popup .pop-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+  .popup .pop-row label { font-weight: 400; display: flex; align-items: center; gap: 5px; }
+  .popup .pop-row input[type="text"] { width: 90px; font-family: Consolas, "Courier New", monospace; text-transform: uppercase; }
+  .popup select { font-family: Consolas, "Courier New", monospace; padding: 2px; }
+  .popup .rule-row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 6px; align-items: end; margin: 4px 0; }
+  .popup .rule-row label { display: flex; flex-direction: column; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+  .popup .pop-msg { color: #a51d1d; font-size: 0.85rem; margin: 4px 0 0; min-height: 0; }
+  .popup .pop-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .popup .pop-note { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+
   /* ---------- Transition table ---------- */
   .settings { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
   .settings .field { display: flex; flex-direction: column; gap: 3px; }
@@ -270,10 +304,19 @@
     </div>
 
     <!-- Diagram -->
-    <div class="card">
+    <div class="card" id="diagram-card">
       <h2>State transition diagram</h2>
-      <svg id="diagram" viewBox="0 0 760 320" role="img" aria-label="State transition diagram for the machine"></svg>
-      <p class="hint">Each arrow is labelled <b>(read, write, move)</b>. The start state has an arrow coming in from the left. A <b>double circle</b> is a halting state. The current state is filled in dark blue, and the rule being used is in bold orange.</p>
+      <div class="builder-bar" role="toolbar" aria-label="Diagram tools">
+        <button type="button" class="small tool on" data-tool="move" aria-pressed="true">&#10021; Move / edit</button>
+        <button type="button" class="small tool" data-tool="state" aria-pressed="false">&#9711; Add state</button>
+        <button type="button" class="small tool" data-tool="arrow" aria-pressed="false">&#10142; Add arrow</button>
+        <span class="sep"></span>
+        <button type="button" class="small" id="btn-auto-layout">Auto layout</button>
+      </div>
+      <p class="builder-hint" id="builder-hint" aria-live="polite"></p>
+      <svg id="diagram" class="tool-move" viewBox="0 0 760 320" role="img" aria-label="State transition diagram for the machine"></svg>
+      <div class="popup" id="popup" hidden></div>
+      <p class="hint">Each arrow is labelled <b>(read, write, move)</b>. The start state has an arrow coming in from the left. A <b>double circle</b> is a halting state. The current state is filled in dark blue, and the rule being used is in bold orange. You can build the machine here or in the table below: each one updates the other.</p>
     </div>
 
     <!-- Table -->
@@ -364,7 +407,7 @@
           <li>Change rule 3 so the head moves <b>L</b> instead of R. Does the output change? What does change?</li>
           <li>Delete rule 3 and run the machine. Why does it stop? Is it in a halting state?</li>
           <li>Put rule 3 back, but change its next state from S2 to S1. Predict what happens, then run it. Will it ever halt?</li>
-          <li>Choose <i>Blank machine</i> and build a machine that inverts a binary number (every 0 becomes 1 and every 1 becomes 0), then halts.</li>
+          <li>Choose <i>Blank machine</i> and build a machine that inverts a binary number (every 0 becomes 1 and every 1 becomes 0), then halts. Try drawing it on the diagram with <b>Add state</b> and <b>Add arrow</b>.</li>
           <li>Build a machine that takes away 1 from a unary number. Hint: go to the right-hand end, then step back and erase a 1.</li>
         </ol>
       </details>
@@ -535,7 +578,7 @@
     },
     blank: {
       name: "Blank machine (build your own)",
-      desc: "An empty tape and no rules. Put an input on the tape, add rules to the table, choose the start and halting states, then run your machine.",
+      desc: "An empty tape and no rules. Put an input on the tape, then build your machine on the state transition diagram (add states, then arrows between them) or in the table. Choose the start and halting states, then run it.",
       tape: "", head: 0, start: "S0", halt: "",
       rules: []
     }
@@ -562,6 +605,14 @@
   let limitAt = STEP_LIMIT;
   let hasErrors = false;
 
+  // Diagram builder
+  let tool = "move";       // move | state | arrow
+  let lastPos = {};        // where each state was last drawn
+  let dragging = false;    // a state is being dragged
+  let drag = null;         // the pointer gesture in progress
+  let arrowFrom = null;    // first state clicked when adding an arrow
+  let popup = null;        // { kind: "state", s } or { kind: "edge", from, to }
+
   // ---------------- Helpers ----------------
   const haltSet = () => new Set(cfg.halt.split(/[\s,]+/).map(s => s.trim().toUpperCase()).filter(Boolean));
   const nameOK = s => /^[A-Z0-9_]{1,6}$/.test(s);
@@ -572,6 +623,7 @@
     const add = s => { if (s && !out.includes(s)) out.push(s); };
     add(cfg.start);
     cfg.rules.forEach(r => { add(r.state); add(r.next); });
+    cfg.extra.forEach(add);   // states added on the diagram that have no rules yet
     haltSet().forEach(add);
     return out;
   }
@@ -739,6 +791,26 @@
       `<text x="${f(anchor.x)}" y="${f(ys[k])}" text-anchor="${ta}" class="elabel${l.on ? " on" : ""}">${esc(l.t)}</text>`).join("");
   }
 
+  function loopDirection(s, pos, away) {
+    // Point a loop where it has the most room: away from the other states
+    // (and from the start arrow on the left of the start state).
+    const p = pos[s], avoid = [];
+    Object.entries(pos).forEach(([o, q]) => {
+      if (o !== s && Math.hypot(q.x - p.x, q.y - p.y) < 320) avoid.push(unit(q.x - p.x, q.y - p.y));
+    });
+    if (s === cfg.start) avoid.push({ x: -1, y: 0 });
+    if (!avoid.length) return { x: 0, y: -1 };
+    let best = null, bestScore = -Infinity;
+    for (let k = 0; k < 8; k++) {
+      const a = -Math.PI / 2 + (k * Math.PI) / 4;     // start with straight up
+      const u = { x: Math.cos(a), y: Math.sin(a) };
+      const gap = Math.min(...avoid.map(v => Math.acos(Math.max(-1, Math.min(1, u.x * v.x + u.y * v.y)))));
+      const score = gap + 0.05 * (u.x * away.x + u.y * away.y) - (k % 2) * 0.02;   // prefer up/down/sideways a little
+      if (score > bestScore + 1e-6) { bestScore = score; best = u; }
+    }
+    return best;
+  }
+
   function renderDiagram() {
     const svg = $("diagram");
     const W = 760, H = 320, R = 28;
@@ -747,14 +819,16 @@
     const states = stateList().filter(nameOK);
     const halts = haltSet();
     if (!states.length) {
-      svg.innerHTML = out + `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="d-empty">Add rules to the table to draw the diagram.</text>`;
+      lastPos = {};
+      svg.innerHTML = out + `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="d-empty">Use <tspan font-weight="700">Add state</tspan> above, or add rules to the table, to draw the diagram.</text>`;
       svg.setAttribute("viewBox", `0 ${H / 2 - 60} ${W} 120`);
       return;
     }
 
-    // An example can give fixed positions so it matches a textbook figure.
-    // They are used only while every state in the machine has a position.
-    const lay = cfg.layout && states.every(s => cfg.layout[s]) ? cfg.layout : null;
+    // Fixed positions come from an example (to match a textbook figure) or from
+    // the student building the diagram. A state without one is put in a free spot.
+    const lay = cfg.layout;
+    if (lay) placeMissing(states);
     const n = states.length, line = !lay && n <= 6, pos = {}, idx = {};
     states.forEach((s, i) => { idx[s] = i; });
     let cx = W / 2, cy = H / 2 + 5;
@@ -773,6 +847,7 @@
         pos[s] = { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) };
       });
     }
+    lastPos = pos;
 
     const edges = new Map();
     cfg.rules.forEach((r, i) => {
@@ -790,7 +865,9 @@
       let path, anchor, dir;
       const p = pos[e.from];
       if (e.from === e.to) {
-        const u = line ? { x: 0, y: -1 } : unit(p.x - cx, p.y - cy);
+        let u = line ? { x: 0, y: -1 } : unit(p.x - cx, p.y - cy);
+        if (!u.x && !u.y) u = { x: 0, y: -1 };
+        if (lay) u = loopDirection(e.from, pos, u);
         const p1 = add(p, mul(rot(u, -0.5), R)), p2 = add(p, mul(rot(u, 0.5), R + 1));
         const c1 = add(p, mul(rot(u, -0.62), 88)), c2 = add(p, mul(rot(u, 0.62), 88));
         path = `M${f(p1.x)},${f(p1.y)} C${f(c1.x)},${f(c1.y)} ${f(c2.x)},${f(c2.y)} ${f(p2.x)},${f(p2.y)}`;
@@ -798,11 +875,25 @@
         dir = u;
       } else {
         const q = pos[e.to];
-        const d = Math.hypot(q.x - p.x, q.y - p.y);
+        const d = Math.hypot(q.x - p.x, q.y - p.y) || 1;
         const nrm = { x: -(q.y - p.y) / d, y: (q.x - p.x) / d };
         let off = 0, shift = 0;
         if (lay) {
           if (edges.has(e.to + ">" + e.from)) shift = 12;   // two-way pair: parallel straight arrows
+          else {
+            // If a straight arrow would pass through another state, bend it away from that state.
+            const mid0 = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+            for (const o of states) {
+              if (o === e.from || o === e.to) continue;
+              const v = pos[o];
+              const tt = Math.max(0, Math.min(1, ((v.x - p.x) * (q.x - p.x) + (v.y - p.y) * (q.y - p.y)) / (d * d)));
+              if (Math.hypot(p.x + tt * (q.x - p.x) - v.x, p.y + tt * (q.y - p.y) - v.y) < R + 12) {
+                const side = nrm.x * (v.x - mid0.x) + nrm.y * (v.y - mid0.y);
+                off = (side > 0 ? -1 : 1) * (0.3 * d + 30);
+                break;
+              }
+            }
+          }
         } else if (line) {
           const i = idx[e.from], j = idx[e.to];
           if (j === i + 1) off = 0;
@@ -817,13 +908,15 @@
         const t = add(qs, mul(unit(c.x - qs.x, c.y - qs.y), Rs + 1));
         path = `M${f(s.x)},${f(s.y)} Q${f(c.x)},${f(c.y)} ${f(t.x)},${f(t.y)}`;
         const bm = { x: 0.25 * s.x + 0.5 * c.x + 0.25 * t.x, y: 0.25 * s.y + 0.5 * c.y + 0.25 * t.y };
-        if (lay) dir = nrm.x * (mid.x - cx) + nrm.y * (mid.y - cy) >= 0 ? nrm : mul(nrm, -1);   // label on the outside
-        else if (off === 0) dir = nrm.y > 0 || (nrm.y === 0 && nrm.x < 0) ? mul(nrm, -1) : nrm;
-        else dir = unit(nrm.x * off, nrm.y * off);
+        if (off !== 0) dir = unit(nrm.x * off, nrm.y * off);
+        else if (lay) dir = nrm.x * (mid.x - cx) + nrm.y * (mid.y - cy) >= 0 ? nrm : mul(nrm, -1);   // label on the outside
+        else dir = nrm.y > 0 || (nrm.y === 0 && nrm.x < 0) ? mul(nrm, -1) : nrm;
         anchor = add(bm, mul(dir, lay && Math.abs(dir.x) < 0.8 ? 16 : 8));
       }
-      edgeSvg += `<path d="${path}" class="edge${on ? " on" : ""}" marker-end="url(#${on ? "arr-on" : "arr"})"/>`;
-      labelSvgs += labelSvg(anchor, dir, labels);
+      const key = esc(e.from + ">" + e.to);
+      edgeSvg += `<g data-e="${key}"><path d="${path}" class="edge-hit"/>` +
+        `<path d="${path}" class="edge${on ? " on" : ""}" marker-end="url(#${on ? "arr-on" : "arr"})"/></g>`;
+      labelSvgs += `<g data-e="${key}">${labelSvg(anchor, dir, labels)}</g>`;
     });
 
     let nodeSvg = "";
@@ -837,13 +930,14 @@
       const on = sim && s === sim.state;
       const isHalt = halts.has(s);
       const fs = s.length > 3 ? 12 : 15;
-      nodeSvg += `<g class="node${on ? " on" : ""}"><circle cx="${f(p.x)}" cy="${f(p.y)}" r="${R}"/>` +
+      const sel = s === arrowFrom || (popup && popup.kind === "state" && popup.s === s);
+      nodeSvg += `<g class="node${on ? " on" : ""}${sel ? " sel" : ""}" data-s="${esc(s)}"><circle cx="${f(p.x)}" cy="${f(p.y)}" r="${R}"/>` +
         (isHalt ? `<circle class="inner" cx="${f(p.x)}" cy="${f(p.y)}" r="${R - 5}"/>` : "") +
         `<text x="${f(p.x)}" y="${f(p.y)}" style="font-size:${fs}px">${esc(s)}</text></g>`;
     });
 
     svg.innerHTML = out + edgeSvg + nodeSvg + labelSvgs;
-    fitDiagram();
+    if (!dragging) fitDiagram();
   }
 
   function fitDiagram() {
@@ -856,6 +950,362 @@
       svg.setAttribute("viewBox", `0 ${top.toFixed(0)} 760 ${h.toFixed(0)}`);
     } catch (e) { svg.setAttribute("viewBox", "0 0 760 320"); }
   }
+
+  // ---------------- Diagram builder ----------------
+  const isLocked = () => !!(sim && sim.started);
+  const clampPos = p => ({ x: Math.max(85, Math.min(715, p.x)), y: Math.max(45, Math.min(640, p.y)) });
+
+  function placeMissing(states) {
+    // Give each state that has no fixed position the first free spot on a grid.
+    const placed = states.filter(s => cfg.layout[s]).map(s => cfg.layout[s]);
+    states.forEach(s => {
+      if (cfg.layout[s]) return;
+      let spot = null;
+      for (let y = 100; y <= 640 && !spot; y += 120)
+        for (let x = 130; x <= 690 && !spot; x += 140)
+          if (placed.every(p => Math.hypot(p.x - x, p.y - y) > 110)) spot = { x, y };
+      cfg.layout[s] = spot || { x: 130 + 40 * placed.length % 560, y: 640 };
+      placed.push(cfg.layout[s]);
+    });
+  }
+
+  function freezeLayout() {
+    // Keep states where they are on screen from now on, so they can be moved freely.
+    if (cfg.layout) return;
+    cfg.layout = {};
+    Object.entries(lastPos).forEach(([s, p]) => { cfg.layout[s] = { x: p.x, y: p.y }; });
+  }
+
+  function svgPoint(e) {
+    const svg = $("diagram");
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  function setBuilderHint(msg, warn) {
+    const el = $("builder-hint");
+    el.className = "builder-hint" + (warn ? " warn" : "");
+    if (msg) { el.innerHTML = msg; return; }
+    if (isLocked()) {
+      el.innerHTML = "The machine has started. You can still drag states around. Press <b>Reset</b> to change the machine.";
+      return;
+    }
+    el.innerHTML = {
+      move: "Drag a state to move it. Click a state to rename it, make it the start or a halting state, or delete it. Click an arrow or its label to change its rules.",
+      state: "Click an empty space to add a new state. You can still drag states to move them.",
+      arrow: arrowFrom
+        ? `Now click the state the arrow goes to. Click <b>${esc(arrowFrom)}</b> again for an arrow that loops back to it. Press Esc to cancel.`
+        : "Drag from one state to another to add an arrow, or click one state and then another. Click a state twice for an arrow that loops back to it."
+    }[tool];
+  }
+
+  function setTool(t) {
+    tool = t;
+    cancelArrow();
+    closePopup();
+    document.querySelectorAll(".builder-bar .tool").forEach(b => {
+      const on = b.dataset.tool === t;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    $("diagram").classList.remove("tool-move", "tool-state", "tool-arrow");
+    $("diagram").classList.add("tool-" + t);
+    setBuilderHint();
+    renderDiagram();
+  }
+
+  function syncSettings() {
+    $("start-state").value = cfg.start;
+    $("halt-states").value = cfg.halt;
+  }
+
+  function machineChanged() {
+    // A change made on the diagram: update the table and start afresh.
+    syncSettings();
+    buildTable();
+    configChanged();
+    renderPopup();
+  }
+
+  function nextStateName() {
+    const used = new Set(stateList());
+    let k = 0;
+    while (used.has("S" + k)) k++;
+    return "S" + k;
+  }
+
+  function addStateAt(p) {
+    freezeLayout();
+    const name = nextStateName();
+    cfg.layout[name] = clampPos(p);
+    cfg.extra.push(name);
+    if (!nameOK(cfg.start)) cfg.start = name;
+    machineChanged();
+    setBuilderHint(`Added <b>${esc(name)}</b>. Click it to rename it or to make it a halting state.`);
+  }
+
+  function makeArrow(from, to, e) {
+    const used = cfg.rules.filter(r => r.state === from).map(r => r.read);
+    const read = CYCLE.find(c => !used.includes(c));
+    if (!read) {
+      setBuilderHint(`${esc(from)} already has a rule for B, 0 and 1, so it can't have another arrow. Click one of its arrows to change it.`, true);
+      return;
+    }
+    freezeLayout();
+    cfg.rules.push({ state: from, read, write: read, move: "R", next: to });
+    machineChanged();
+    openPopup({ kind: "edge", from, to }, e);
+  }
+
+  // Arrow drawing: a dashed line from the first state to the pointer
+  function drawRubber(from, p) {
+    const svg = $("diagram");
+    let el = $("rubber");
+    if (!el) {
+      el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      el.id = "rubber";
+      el.setAttribute("class", "rubber");
+      svg.appendChild(el);
+    }
+    const a = lastPos[from];
+    if (a) el.setAttribute("d", `M${f(a.x)},${f(a.y)} L${f(p.x)},${f(p.y)}`);
+  }
+
+  function cancelArrow() {
+    arrowFrom = null;
+    const el = $("rubber");
+    if (el) el.remove();
+  }
+
+  // ---- Pop-up editors ----
+  function openPopup(p, e) {
+    popup = p;
+    const box = $("popup"), card = $("diagram-card").getBoundingClientRect();
+    box.hidden = false;
+    renderPopup();
+    const w = box.offsetWidth, h = box.offsetHeight;
+    let x = e.clientX - card.left + 14, y = e.clientY - card.top + 14;
+    if (x + w > card.width - 8) x = Math.max(8, e.clientX - card.left - w - 14);
+    if (y + h > card.height - 8) y = Math.max(8, card.height - h - 8);
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+    renderDiagram();
+    const first = box.querySelector("input, select");
+    if (first) first.focus();
+  }
+
+  function closePopup() {
+    popup = null;
+    $("popup").hidden = true;
+  }
+
+  function renderPopup() {
+    if (!popup) return;
+    const box = $("popup");
+    const states = stateList();
+    if (popup.kind === "state") {
+      const s = popup.s;
+      if (!states.includes(s)) { closePopup(); return; }
+      const isStart = cfg.start === s, isHalt = haltSet().has(s);
+      box.innerHTML = `
+        <div class="pop-head"><b>State ${esc(s)}</b><button type="button" class="pop-x" data-act="close" aria-label="Close">&#10005;</button></div>
+        <div class="pop-row"><label>Name <input type="text" id="pop-name" value="${esc(s)}" maxlength="6" autocomplete="off" spellcheck="false"></label>
+          <button type="button" class="small" data-act="rename">Rename</button></div>
+        <div class="pop-row"><label><input type="checkbox" data-act="start"${isStart ? " checked" : ""}> Start state</label></div>
+        <div class="pop-row"><label><input type="checkbox" data-act="halt"${isHalt ? " checked" : ""}> Halting state (double circle)</label></div>
+        <p class="pop-msg" id="pop-msg"></p>
+        <div class="pop-actions"><button type="button" class="small" data-act="del-state">Delete state</button>
+          <button type="button" class="small primary" data-act="close">Done</button></div>`;
+    } else {
+      const { from, to } = popup;
+      const rules = cfg.rules.filter(r => r.state === from && r.next === to);
+      if (!rules.length) { closePopup(); return; }
+      const opt = (vals, cur) => vals.map(v => `<option value="${v}"${v === cur ? " selected" : ""}>${v}</option>`).join("");
+      box.innerHTML = `
+        <div class="pop-head"><b>${from === to ? `Loop on ${esc(from)}` : `Arrow ${esc(from)} &rarr; ${esc(to)}`}</b>
+          <button type="button" class="pop-x" data-act="close" aria-label="Close">&#10005;</button></div>
+        ${rules.map(r => {
+          const i = cfg.rules.indexOf(r);
+          return `<div class="rule-row" data-i="${i}">
+            <label>Read<select data-f="read">${opt(CYCLE, r.read)}</select></label>
+            <label>Write<select data-f="write">${opt(CYCLE, r.write)}</select></label>
+            <label>Move<select data-f="move">${opt(["L", "R"], r.move)}</select></label>
+            <button type="button" class="del" data-act="del-rule" aria-label="Delete rule ${i + 1}">&#10005;</button>
+          </div>`;
+        }).join("")}
+        <p class="pop-note">Each rule on this arrow is shown on the diagram as (read, write, move). It is rule ${rules.map(r => cfg.rules.indexOf(r) + 1).join(", ")} in the table.</p>
+        <p class="pop-msg" id="pop-msg"></p>
+        <div class="pop-actions"><button type="button" class="small" data-act="add-rule">+ Add a rule to this arrow</button>
+          <button type="button" class="small primary" data-act="close">Done</button></div>`;
+    }
+  }
+
+  function popMsg(html) { const el = $("pop-msg"); if (el) el.innerHTML = html; }
+
+  function renameState(oldN, raw) {
+    const n = raw.trim().toUpperCase();
+    if (n === oldN) return;
+    if (!nameOK(n)) { popMsg("Use up to 6 letters or numbers, such as S4."); return; }
+    if (stateList().includes(n)) { popMsg(`There is already a state called ${esc(n)}.`); return; }
+    cfg.rules.forEach(r => { if (r.state === oldN) r.state = n; if (r.next === oldN) r.next = n; });
+    if (cfg.start === oldN) cfg.start = n;
+    cfg.halt = [...haltSet()].map(h => (h === oldN ? n : h)).join(", ");
+    cfg.extra = cfg.extra.map(x => (x === oldN ? n : x));
+    if (cfg.layout && cfg.layout[oldN]) { cfg.layout[n] = cfg.layout[oldN]; delete cfg.layout[oldN]; }
+    popup.s = n;
+    machineChanged();
+  }
+
+  function deleteState(s) {
+    const count = cfg.rules.filter(r => r.state === s || r.next === s).length;
+    if (count && !confirm(`Delete ${s} and the ${count} rule${count === 1 ? "" : "s"} on its arrows?`)) return;
+    cfg.rules = cfg.rules.filter(r => r.state !== s && r.next !== s);
+    if (cfg.start === s) cfg.start = "";
+    cfg.halt = [...haltSet()].filter(h => h !== s).join(", ");
+    cfg.extra = cfg.extra.filter(x => x !== s);
+    if (cfg.layout) delete cfg.layout[s];
+    closePopup();
+    machineChanged();
+  }
+
+  $("popup").addEventListener("click", e => {
+    const b = e.target.closest("[data-act]");
+    if (!b || isLocked()) return;
+    const act = b.dataset.act;
+    if (act === "close") { closePopup(); renderDiagram(); return; }
+    if (act === "rename") renameState(popup.s, $("pop-name").value);
+    else if (act === "del-state") deleteState(popup.s);
+    else if (act === "del-rule") {
+      cfg.rules.splice(+b.closest(".rule-row").dataset.i, 1);
+      machineChanged();
+      if (!popup) renderDiagram();
+    } else if (act === "add-rule") {
+      const used = cfg.rules.filter(r => r.state === popup.from).map(r => r.read);
+      const read = CYCLE.find(c => !used.includes(c));
+      if (!read) { popMsg(`${esc(popup.from)} already has a rule for B, 0 and 1.`); return; }
+      cfg.rules.push({ state: popup.from, read, write: read, move: "R", next: popup.to });
+      machineChanged();
+    }
+  });
+  $("popup").addEventListener("change", e => {
+    if (isLocked() || !popup) return;
+    const t = e.target, act = t.dataset.act;
+    if (act === "start") { cfg.start = t.checked ? popup.s : (cfg.start === popup.s ? "" : cfg.start); machineChanged(); }
+    else if (act === "halt") {
+      const h = haltSet();
+      if (t.checked) h.add(popup.s); else h.delete(popup.s);
+      cfg.halt = [...h].join(", ");
+      machineChanged();
+    } else if (t.dataset.f) {
+      cfg.rules[+t.closest(".rule-row").dataset.i][t.dataset.f] = t.value;
+      machineChanged();
+    }
+  });
+  $("popup").addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.id === "pop-name") { e.preventDefault(); renameState(popup.s, e.target.value); }
+  });
+
+  // ---- Pointer gestures on the diagram ----
+  $("diagram").addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    const svg = $("diagram"), p = svgPoint(e);
+    const nodeEl = e.target.closest("[data-s]"), edgeEl = e.target.closest("[data-e]");
+    const s = nodeEl && nodeEl.dataset.s;
+    const locked = isLocked();
+
+    if (tool === "arrow" && !locked) {
+      e.preventDefault();
+      if (arrowFrom) {                     // second click of click-click
+        const from = arrowFrom;
+        cancelArrow();
+        setBuilderHint();
+        renderDiagram();
+        if (s) makeArrow(from, s, e);
+        return;
+      }
+      if (s) {
+        closePopup();
+        drag = { kind: "arrow", from: s, x0: e.clientX, y0: e.clientY, moved: false };
+        try { svg.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+        drawRubber(s, p);
+      }
+      return;
+    }
+
+    if (s) {
+      e.preventDefault();
+      const at = lastPos[s];
+      drag = { kind: "move", s, x0: e.clientX, y0: e.clientY, moved: false, dx: p.x - at.x, dy: p.y - at.y };
+      try { svg.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      return;
+    }
+    if (locked) return;
+    if (edgeEl) {
+      const [from, to] = edgeEl.dataset.e.split(">");
+      openPopup({ kind: "edge", from, to }, e);
+      return;
+    }
+    if (tool === "state") { closePopup(); addStateAt(p); return; }
+    if (popup) { closePopup(); renderDiagram(); }
+  });
+
+  $("diagram").addEventListener("pointermove", e => {
+    const p = svgPoint(e);
+    if (!drag) { if (arrowFrom) drawRubber(arrowFrom, p); return; }
+    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 4) drag.moved = true;
+    if (!drag.moved) return;
+    if (drag.kind === "move") {
+      freezeLayout();
+      dragging = true;
+      $("diagram").classList.add("dragging");
+      cfg.layout[drag.s] = clampPos({ x: p.x - drag.dx, y: p.y - drag.dy });
+      renderDiagram();
+    } else drawRubber(drag.from, p);
+  });
+
+  function endDrag(e, cancelled) {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (d.kind === "move") {
+      if (dragging) {
+        dragging = false;
+        $("diagram").classList.remove("dragging");
+        renderDiagram();
+      } else if (!cancelled && !isLocked()) openPopup({ kind: "state", s: d.s }, e);
+      return;
+    }
+    // Adding an arrow
+    if (cancelled) { cancelArrow(); return; }
+    if (!d.moved) {                         // a click: wait for the second state
+      arrowFrom = d.from;
+      setBuilderHint();
+      renderDiagram();
+      drawRubber(d.from, svgPoint(e));
+      return;
+    }
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const target = el && el.closest("#diagram [data-s]");
+    cancelArrow();
+    if (target) makeArrow(d.from, target.dataset.s, e);
+    else renderDiagram();
+  }
+  $("diagram").addEventListener("pointerup", e => endDrag(e, false));
+  $("diagram").addEventListener("pointercancel", e => endDrag(e, true));
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (arrowFrom) { cancelArrow(); setBuilderHint(); renderDiagram(); }
+    if (popup) { closePopup(); renderDiagram(); }
+  });
+
+  document.querySelectorAll(".builder-bar .tool").forEach(b => b.addEventListener("click", () => setTool(b.dataset.tool)));
+  $("btn-auto-layout").addEventListener("click", () => {
+    cfg.layout = null;
+    closePopup();
+    renderDiagram();
+  });
 
   // ---------------- Transition table ----------------
   function buildTable() {
@@ -882,6 +1332,10 @@
     const locked = sim && sim.started;
     $("table-card").classList.toggle("locked", !!locked);
     $("table-card").querySelectorAll("input, select, button").forEach(el => { el.disabled = !!locked; });
+    $("diagram-card").querySelectorAll(".builder-bar button").forEach(el => { el.disabled = !!locked; });
+    $("diagram").classList.toggle("locked", !!locked);
+    if (locked) { closePopup(); cancelArrow(); }
+    setBuilderHint();
     const activeIdx = sim && sim.rule ? cfg.rules.indexOf(sim.rule) : -1;
     $("tt-body").querySelectorAll("tr[data-i]").forEach(tr => tr.classList.toggle("active-row", +tr.dataset.i === activeIdx));
   }
@@ -1123,10 +1577,13 @@
   function loadExample(key) {
     const ex = EXAMPLES[key];
     cfg = {
-      tape: ex.tape, head: ex.head, start: ex.start, halt: ex.halt, layout: ex.layout || null,
+      tape: ex.tape, head: ex.head, start: ex.start, halt: ex.halt, extra: [],
+      layout: ex.layout ? JSON.parse(JSON.stringify(ex.layout)) : null,
       rules: ex.rules.map(([state, read, write, move, next]) => ({ state, read, write, move, next }))
     };
     $("prog-desc").textContent = ex.desc;
+    closePopup();
+    cancelArrow();
     $("start-state").value = cfg.start;
     $("halt-states").value = cfg.halt;
     syncTapeInputs();
