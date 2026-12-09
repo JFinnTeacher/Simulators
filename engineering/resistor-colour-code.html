@@ -210,6 +210,8 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (prefers-reduced-motion: reduce) { .flash, .pulse { animation: none; } }
+  footer.version { padding: 0 24px 22px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+  footer.version p { margin: 0; }
 </style>
 </head>
 <body>
@@ -530,6 +532,10 @@
   </div>
 
 </section>
+
+<footer class="version">
+  <p>© 2026 Jim Finn · MIT Licence · Version <span id="sim-version">1.0</span> · Last updated 9 December 2026</p>
+</footer>
 
 <script>
   // Exam questions 1 and 2: check the answers

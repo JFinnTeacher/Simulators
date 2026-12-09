@@ -203,6 +203,8 @@
   .hint { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
 
   @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+  footer.version { padding: 0 24px 22px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+  footer.version p { margin: 0; }
 </style>
 </head>
 <body>
@@ -508,6 +510,10 @@
   </div>
 
 </section>
+
+<footer class="version">
+  <p>© 2026 Jim Finn · MIT Licence · Version <span id="sim-version">1.0</span> · Last updated 9 December 2026</p>
+</footer>
 
 <script>
   // Exam question 1: check the cycle diagram answers

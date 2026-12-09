@@ -26,6 +26,7 @@ Every simulator has four jobs:
 | File name | Lowercase words joined with hyphens. |
 | Document head | `<!DOCTYPE html>`, `<html lang="en">`, `<meta charset="UTF-8">`, the viewport meta tag, and `<title>` set to `<Topic> Simulator`. |
 | README | Add a row to the subject's table in [README.md](README.md): name (linked), topic or learning outcome, and a one-sentence general description of what the simulator shows. Instructions for students (controls, how to edit, examples, what to try) belong in the simulator itself, not the README. |
+| Footer and version | Every simulator ends with a `footer.version` after the revision section: `© <year> Jim Finn · MIT Licence · Version <n> · Last updated <date>`. New simulators start at **Version 1.0**. Each time you change a simulator, raise its version and set the date: the minor number (1.0 → 1.1) for fixes, wording and small additions, the major number (1.x → 2.0) for a redesign or a big new feature. Say the new version in the commit message, so the git log is the record of updates. |
 | Publishing | Commit and push to `main`. The simulator is added to the Practical Teacher site separately, through the Teacher-Toolkit repository. |
 
 ---
@@ -300,4 +301,5 @@ All the text students see (labels, hints, explanations, notes and questions) fol
 - [ ] Shared colour tokens, fonts and components.
 - [ ] Keyboard, touch, `aria-live`, colour contrast, not colour alone, reduced motion.
 - [ ] Tested at full width and below 1200px; tested by stepping all the way through every example.
+- [ ] Footer with copyright, version and last-updated date; version raised and date set on every update.
 - [ ] README row added with a short general description, then committed and pushed to `main`.
