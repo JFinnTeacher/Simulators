@@ -1,0 +1,71 @@
+# Roadmap
+
+Simulators to build, and topics already covered well by other websites. The aim is to build simulators only for topics that have no good free interactive tool online, or whose tools don't fit the Leaving Certificate course.
+
+Tick a box when the simulator is pushed. When you find a good tool on another website, add it to **Covered elsewhere** and to the **Useful tools on other websites** section of [index.html](index.html).
+
+Last reviewed: 10 December 2026.
+
+---
+
+## Done
+
+- [x] Von Neumann Architecture: LC Computer Science
+- [x] Turing Machine: LC Computer Science
+- [x] Resistor Colour Code: JC Engineering
+- [x] Download pack with index page
+
+## Planned
+
+- [ ] Number schemes and conversion process: LC Computer Science
+- [ ] Searching: LC Computer Science
+- [ ] Sorting: LC Computer Science
+- [ ] Thermal equilibrium diagrams: LC Engineering
+- [ ] Gas welding flames: LC Engineering
+- [ ] MIG and TIG comparison: LC Engineering
+
+## Gaps worth building
+
+No good free interactive tool was found for these at LC level.
+
+- [ ] **Pneumatics circuit builder** (LC Engineering). The clearest gap. Festo FluidSIM is paid after a 30-day trial. Build circuits with valves, cylinders and flow controls, then step through the sequence.
+- [ ] **Heat treatment** (LC Engineering). Annealing, normalising, hardening and tempering: how the cooling rate decides the structure. Only university-level TTT diagram tools exist. Follows on from Thermal equilibrium diagrams.
+- [ ] **Corrosion and the galvanic series** (LC Engineering). Pick two metals and an electrolyte and see which one corrodes, then try protection methods: galvanising, sacrificial anodes, coatings.
+- [ ] **Material testing** (LC Engineering). Tensile, hardness (Brinell, Vickers, Rockwell) and impact (Charpy, Izod) tests in one simulator, with LC wording and step-by-step calculations. Existing tools cover pieces only.
+- [ ] **Gear trains and drives** (LC Engineering). Simple, compound and idler gears, stepping through speed ratio, direction and torque.
+- [ ] **Casting and moulding processes, with defects** (LC Engineering). Sand casting, die casting and injection moulding. Videos exist, but nothing interactive. Sits next to the welding simulators.
+- [ ] **Networks step-through** (LC Computer Science). Packet switching, routing, DNS lookup and the TCP/IP layers. The only full tool, Cisco Packet Tracer, is far too heavy for LC.
+
+## Partly covered
+
+Tools exist, but they are university level or miss what LC needs. Build only if the gap matters in class.
+
+| Topic | Existing tool | What's missing for LC |
+|-------|---------------|-----------------------|
+| Tensile test | [DoITPoMS tensile test](https://www.doitpoms.ac.uk/tlplib/mechanical_properties/HTML5/tensile_metal.html) | LC terms, stress and strain calculations, exam-style questions. Could become part of Material testing. |
+| Hardness and impact tests | [DoITPoMS Vickers](https://www.doitpoms.ac.uk/tlplib/mechanical_properties/HTML5/hardness.html), [IIT Virtual Labs](https://mec-met-iitk.vlabs.ac.in/exp/bulk-micro-hardness/simulation/index.html) | Little for Charpy and Izod. Nothing covering all the LC tests together. |
+| Algorithm complexity | [VisuAlgo](https://visualgo.net/) shows steps but doesn't plot growth | Step counts plotted against n. Add to the Searching and Sorting simulators. |
+| Compression and error detection | Huffman coding tools, CS Unplugged parity | One guided tool covering run-length encoding, Huffman, parity and checksums. |
+| Levers, linkages and pulleys | PhET Balancing Act, technologystudent.com animations | Mechanical advantage and velocity ratio calculations. |
+| Images | Pixel and bitmap tools on 101computing | Resolution and colour depth with the file-size calculation worked out. |
+
+## Covered elsewhere: link, don't build
+
+These are linked from the **Useful tools on other websites** section of [index.html](index.html). Check each one still works before recommending it to students.
+
+| Topic | Tool |
+|-------|------|
+| Recursion, call stack, tracing code | [Python Tutor](https://pythontutor.com/) |
+| Logic gates and circuits | [CircuitVerse](https://circuitverse.org/) |
+| Ciphers and encryption | [CrypTool Online](https://www.cryptool.org/en/cto/) |
+| Sound sampling | [101computing Sound Sampling Simulator](https://www.101computing.net/?p=22331) |
+| Searching and sorting visualised | [VisuAlgo](https://visualgo.net/) |
+| SQL | [SQLBolt](https://sqlbolt.com/) |
+| Data analytics (ALT 2) | [CODAP](https://codap.concord.org/) |
+| Modelling and simulation (ALT 3) | [NetLogo Web](https://www.netlogoweb.org/) |
+| Embedded systems (ALT 4) | [micro:bit MakeCode](https://makecode.microbit.org/) |
+| Electronic circuits, 555 timer | [Falstad circuit simulator](https://www.falstad.com/circuit/), [Tinkercad Circuits](https://www.tinkercad.com/circuits) |
+| CNC and G-code | [NC Viewer](https://ncviewer.com/) |
+| Cams and followers | [GeoGebra cam profile](https://www.geogebra.org/m/t9twrxgg) |
+| Flowcharts | [Flowgorithm](https://www.flowgorithm.org/) |
+| Vernier caliper and micrometer | [Stefanelli simulators](https://www.stefanelli.eng.br/en/) |

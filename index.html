@@ -71,6 +71,14 @@
   }
   .sim a.open:hover { background: #1f4766; }
   .sim a.open:focus-visible { outline: 3px solid var(--active); outline-offset: 2px; }
+  .links .note { margin: 0 0 10px; font-size: 0.92rem; color: var(--muted); }
+  .link-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .links h3 { margin: 0 0 6px; font-size: 1rem; color: var(--system-border); }
+  .links ul { margin: 0; padding-left: 20px; font-size: 0.92rem; }
+  .links li { margin-bottom: 5px; }
+  .links a { color: var(--system-border); font-weight: 600; }
+  .links a:focus-visible { outline: 3px solid var(--active); outline-offset: 2px; }
+  @media (max-width: 700px) { .link-cols { grid-template-columns: 1fr; } }
   footer.version { padding: 0 24px 22px; text-align: center; font-size: 0.82rem; color: var(--muted); }
   footer.version p { margin: 0; }
 </style>
@@ -118,6 +126,40 @@
         <a class="open" href="engineering/resistor-colour-code.html">Open simulator</a>
       </li>
     </ul>
+  </section>
+
+  <section aria-labelledby="links" class="links">
+    <h2 id="links">Useful tools on other websites</h2>
+    <div class="card">
+      <p class="note">These free tools cover topics well, so there is no simulator for them here. They are on other websites, so they need the internet and open in a new tab.</p>
+      <div class="link-cols">
+        <div>
+          <h3>Computer Science</h3>
+          <ul>
+            <li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a>: step through Python code and watch variables, recursion and the call stack.</li>
+            <li><a href="https://circuitverse.org/" target="_blank" rel="noopener">CircuitVerse</a>: build logic gate circuits and test them.</li>
+            <li><a href="https://visualgo.net/" target="_blank" rel="noopener">VisuAlgo</a>: searching and sorting algorithms, animated.</li>
+            <li><a href="https://www.101computing.net/?p=22331" target="_blank" rel="noopener">Sound Sampling Simulator (101computing)</a>: sample rate, bit depth and file size.</li>
+            <li><a href="https://www.cryptool.org/en/cto/" target="_blank" rel="noopener">CrypTool Online</a>: ciphers and encryption.</li>
+            <li><a href="https://sqlbolt.com/" target="_blank" rel="noopener">SQLBolt</a>: learn SQL queries step by step.</li>
+            <li><a href="https://codap.concord.org/" target="_blank" rel="noopener">CODAP</a>: explore and graph data (ALT 2).</li>
+            <li><a href="https://www.netlogoweb.org/" target="_blank" rel="noopener">NetLogo Web</a>: modelling and simulation (ALT 3).</li>
+            <li><a href="https://makecode.microbit.org/" target="_blank" rel="noopener">micro:bit MakeCode</a>: program a micro:bit and test it in the simulator (ALT 4).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engineering</h3>
+          <ul>
+            <li><a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener">Falstad circuit simulator</a>: electronic circuits, including the 555 timer.</li>
+            <li><a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener">Tinkercad Circuits</a>: build and test circuits with a breadboard.</li>
+            <li><a href="https://ncviewer.com/" target="_blank" rel="noopener">NC Viewer</a>: type G-code and see the toolpath.</li>
+            <li><a href="https://www.geogebra.org/m/t9twrxgg" target="_blank" rel="noopener">Cam profile (GeoGebra)</a>: how a cam profile comes from its displacement diagram.</li>
+            <li><a href="https://www.flowgorithm.org/" target="_blank" rel="noopener">Flowgorithm</a>: build and run flowcharts.</li>
+            <li><a href="https://www.stefanelli.eng.br/en/" target="_blank" rel="noopener">Stefanelli simulators</a>: practise reading a vernier caliper and micrometer.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 

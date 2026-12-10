@@ -55,6 +55,7 @@ Simulators/
 ├── README.md
 ├── index.html         start page listing every simulator
 ├── build-package.ps1  builds the downloadable zip in dist/
+├── ROADMAP.md         planned simulators and tools covered elsewhere
 ├── DESIGN.md          design guide for every simulator
 ├── CLAUDE.md          points Claude Code to the design guide
 ├── computer-science/

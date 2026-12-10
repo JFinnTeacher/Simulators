@@ -28,7 +28,8 @@ if (-not $simPaths) { throw 'No simulators found.' }
 
 # ---------------- Check index.html ----------------
 $index = Get-Content -LiteralPath (Join-Path $root 'index.html') -Raw -Encoding UTF8
-$links = [regex]::Matches($index, 'href="([^"#?]+\.html)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+# Only local links: links to other websites (http/https) are not checked.
+$links = [regex]::Matches($index, 'href="(?!https?:)([^"#?]+\.html)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
 
 foreach ($p in $simPaths) {
     if ($links -notcontains $p) { $problems += "index.html has no link to $p. Add a card for it." }
