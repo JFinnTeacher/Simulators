@@ -48,6 +48,7 @@ Tools from **Covered elsewhere** or **Partly covered** that go well beyond LC. F
 |-------|-----------|-------------------------------|
 | Electronic circuits: sensors and transistor switching | [Falstad circuit simulator](https://www.falstad.com/circuit/) | A potential divider with an LDR or thermistor driving a transistor switch, an LED, buzzer or relay as output, and live voltages at each point. Step through what happens as light or temperature changes, with the voltage divider calculation worked out. Optionally the 555 timer in astable and monostable modes. |
 | Modelling and simulation (ALT 3) | [NetLogo Web](https://www.netlogoweb.org/) | A few ready-made models, such as disease spread or predator and prey, with sliders for the parameters, a live graph and step-by-step runs. Shows the modelling cycle: assumptions, run, compare with real data, refine. No programming language to learn. |
+| Ciphers and encryption | [CrypTool Online](https://www.cryptool.org/en/cto/) | The Caesar cipher (shift each letter) and the Vigenère cipher (a keyword), encrypting and decrypting one letter per step. A frequency analysis chart to break a Caesar cipher, and a brute-force try of all 26 shifts. The idea of symmetric and public-key encryption (two keys, one public and one private), without the maths. |
 
 ## Partly covered
 
@@ -70,7 +71,6 @@ These are linked from the **Useful tools on other websites** section of [index.h
 |-------|------|
 | Recursion, call stack, tracing code | [Python Tutor](https://pythontutor.com/) |
 | Logic gates and circuits | [CircuitVerse](https://circuitverse.org/) |
-| Ciphers and encryption | [CrypTool Online](https://www.cryptool.org/en/cto/) |
 | Sound sampling | [101computing Sound Sampling Simulator](https://www.101computing.net/?p=22331) |
 | Searching and sorting visualised | [VisuAlgo](https://visualgo.net/) |
 | SQL | [SQLBolt](https://sqlbolt.com/) |
