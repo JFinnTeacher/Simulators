@@ -8,6 +8,8 @@ Simulators to build, and topics already covered well by other websites. The aim 
 
 Tick a box when the simulator is pushed. When you find a good tool on another website, add it to **Covered elsewhere** and to the **Useful tools on other websites** section of [index.html](index.html). If you decide a linked tool is too complex for LC, move it to **Simpler versions to build**.
 
+Some linked tools also get an **information page**: the underlying theory at the level LC needs, in the specification's terms, with revision notes and exam-style questions, and a link out to the tool for students to try it. Mark these in the **Information page** column of **Covered elsewhere**.
+
 Last reviewed: 10 December 2026.
 
 ---
@@ -67,16 +69,16 @@ Tools exist, but they are university level or miss what LC needs. Build only if 
 
 These are linked from the **Useful tools on other websites** section of [index.html](index.html). Check each one still works before recommending it to students.
 
-| Topic | Tool |
-|-------|------|
-| Recursion, call stack, tracing code | [Python Tutor](https://pythontutor.com/) |
-| Logic gates and circuits | [CircuitVerse](https://circuitverse.org/) |
-| Sound sampling | [101computing Sound Sampling Simulator](https://www.101computing.net/?p=22331) |
-| SQL | [SQLBolt](https://sqlbolt.com/) |
-| Data analytics (ALT 2) | [CODAP](https://codap.concord.org/) |
-| Embedded systems (ALT 4) | [micro:bit MakeCode](https://makecode.microbit.org/) |
-| Building circuits on a breadboard | [Tinkercad Circuits](https://www.tinkercad.com/circuits) |
-| CNC and G-code | [NC Viewer](https://ncviewer.com/) |
-| Cams and followers | [GeoGebra cam profile](https://www.geogebra.org/m/t9twrxgg) |
-| Flowcharts | [Flowgorithm](https://www.flowgorithm.org/) |
-| Vernier caliper and micrometer | [Stefanelli simulators](https://www.stefanelli.eng.br/en/) |
+| Topic | Tool | Information page |
+|-------|------|------------------|
+| Recursion, call stack, tracing code | [Python Tutor](https://pythontutor.com/) | |
+| Logic gates and circuits | [CircuitVerse](https://circuitverse.org/) | |
+| Sound sampling | [101computing Sound Sampling Simulator](https://www.101computing.net/?p=22331) | |
+| SQL | [SQLBolt](https://sqlbolt.com/) | |
+| Data analytics (ALT 2) | [CODAP](https://codap.concord.org/) | |
+| Embedded systems (ALT 4) | [micro:bit MakeCode](https://makecode.microbit.org/) | |
+| Building circuits on a breadboard | [Tinkercad Circuits](https://www.tinkercad.com/circuits) | |
+| CNC and G-code | [NC Viewer](https://ncviewer.com/) | |
+| Cams and followers | [GeoGebra cam profile](https://www.geogebra.org/m/t9twrxgg) | |
+| Flowcharts | [Flowgorithm](https://www.flowgorithm.org/) | |
+| Vernier caliper and micrometer | [Stefanelli simulators](https://www.stefanelli.eng.br/en/) | |
