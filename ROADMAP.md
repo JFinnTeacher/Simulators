@@ -1,8 +1,12 @@
 # Roadmap
 
-Simulators to build, and topics already covered well by other websites. The aim is to build simulators only for topics that have no good free interactive tool online, or whose tools don't fit the Leaving Certificate course.
+Simulators to build, and topics already covered well by other websites. The aim is to build simulators only where they add something:
 
-Tick a box when the simulator is pushed. When you find a good tool on another website, add it to **Covered elsewhere** and to the **Useful tools on other websites** section of [index.html](index.html).
+- **No good tool exists.** There is no free interactive tool for the topic online.
+- **Doesn't fit the course.** Tools exist, but they don't follow the Leaving Certificate course.
+- **Too complex for LC.** Tools exist, but they go well beyond what LC students need. Build a simpler version that keeps only the LC content, uses the specification's terms and steps through one idea at a time. Keep the link to the full tool on the index page for students who want to go further.
+
+Tick a box when the simulator is pushed. When you find a good tool on another website, add it to **Covered elsewhere** and to the **Useful tools on other websites** section of [index.html](index.html). If you decide a linked tool is too complex for LC, move it to **Simpler versions to build**.
 
 Last reviewed: 10 December 2026.
 
@@ -35,6 +39,14 @@ No good free interactive tool was found for these at LC level.
 - [ ] **Gear trains and drives** (LC Engineering). Simple, compound and idler gears, stepping through speed ratio, direction and torque.
 - [ ] **Casting and moulding processes, with defects** (LC Engineering). Sand casting, die casting and injection moulding. Videos exist, but nothing interactive. Sits next to the welding simulators.
 - [ ] **Networks step-through** (LC Computer Science). Packet switching, routing, DNS lookup and the TCP/IP layers. The only full tool, Cisco Packet Tracer, is far too heavy for LC.
+
+## Simpler versions to build
+
+Tools from **Covered elsewhere** or **Partly covered** that go well beyond LC. For each one, note the full tool and the LC subset the simpler version keeps.
+
+| Topic | Full tool | What the simpler version keeps |
+|-------|-----------|-------------------------------|
+| *None yet* | | |
 
 ## Partly covered
 
