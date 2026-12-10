@@ -46,7 +46,8 @@ Tools from **Covered elsewhere** or **Partly covered** that go well beyond LC. F
 
 | Topic | Full tool | What the simpler version keeps |
 |-------|-----------|-------------------------------|
-| *None yet* | | |
+| Electronic circuits: sensors and transistor switching | [Falstad circuit simulator](https://www.falstad.com/circuit/) | A potential divider with an LDR or thermistor driving a transistor switch, an LED, buzzer or relay as output, and live voltages at each point. Step through what happens as light or temperature changes, with the voltage divider calculation worked out. Optionally the 555 timer in astable and monostable modes. |
+| Modelling and simulation (ALT 3) | [NetLogo Web](https://www.netlogoweb.org/) | A few ready-made models, such as disease spread or predator and prey, with sliders for the parameters, a live graph and step-by-step runs. Shows the modelling cycle: assumptions, run, compare with real data, refine. No programming language to learn. |
 
 ## Partly covered
 
@@ -74,9 +75,8 @@ These are linked from the **Useful tools on other websites** section of [index.h
 | Searching and sorting visualised | [VisuAlgo](https://visualgo.net/) |
 | SQL | [SQLBolt](https://sqlbolt.com/) |
 | Data analytics (ALT 2) | [CODAP](https://codap.concord.org/) |
-| Modelling and simulation (ALT 3) | [NetLogo Web](https://www.netlogoweb.org/) |
 | Embedded systems (ALT 4) | [micro:bit MakeCode](https://makecode.microbit.org/) |
-| Electronic circuits, 555 timer | [Falstad circuit simulator](https://www.falstad.com/circuit/), [Tinkercad Circuits](https://www.tinkercad.com/circuits) |
+| Building circuits on a breadboard | [Tinkercad Circuits](https://www.tinkercad.com/circuits) |
 | CNC and G-code | [NC Viewer](https://ncviewer.com/) |
 | Cams and followers | [GeoGebra cam profile](https://www.geogebra.org/m/t9twrxgg) |
 | Flowcharts | [Flowgorithm](https://www.flowgorithm.org/) |
