@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulators</title>
+<style>
+  :root {
+    --system-bg: #cfe6f5;
+    --system-border: #2a5d84;
+    --device-border: #3f6b2a;
+    --active: #e8590c;
+    --page-bg: #f3f5f8;
+    --panel-bg: #ffffff;
+    --ink: #1d2733;
+    --muted: #5b6875;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.4;
+    background: var(--page-bg);
+    color: var(--ink);
+  }
+  header { background: var(--system-border); color: #fff; padding: 16px 24px; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 4px 0 0; opacity: 0.85; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 24px; }
+  .card {
+    background: var(--panel-bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  .intro { margin-bottom: 24px; font-size: 0.95rem; }
+  .intro h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  .intro p { margin: 0 0 6px; }
+  .intro p:last-child { margin-bottom: 0; }
+  section h2 { font-size: 1.2rem; color: var(--system-border); margin: 0 0 10px; }
+  section { margin-bottom: 26px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sim { display: flex; flex-direction: column; }
+  .sim h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .sim .topic {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--system-bg);
+    color: var(--ink);
+    font-size: 0.82rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .sim p { margin: 0 0 12px; font-size: 0.92rem; flex: 1; }
+  .sim a.open {
+    align-self: flex-start;
+    background: var(--system-border);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+  }
+  .sim a.open:hover { background: #1f4766; }
+  .sim a.open:focus-visible { outline: 3px solid var(--active); outline-offset: 2px; }
+  footer.version { padding: 0 24px 22px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+  footer.version p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Simulators</h1>
+  <p>Interactive simulators for LC Computer Science and JC Engineering: choose a topic to start.</p>
+</header>
+
+<main>
+  <div class="card intro">
+    <h2>How to use these simulators</h2>
+    <p>Click <b>Open simulator</b> on any topic below. Each simulator opens in your web browser and works without the internet.</p>
+    <p>Each one has step-by-step controls, revision notes and exam-style questions with answers. Use your browser's <b>Back</b> button to return to this page.</p>
+    <p>Keep all the files and folders together: the links on this page need them.</p>
+  </div>
+
+  <section aria-labelledby="lc-cs">
+    <h2 id="lc-cs">Leaving Certificate Computer Science</h2>
+    <ul class="grid">
+      <li class="card sim">
+        <h3>Von Neumann Architecture</h3>
+        <span class="topic">Computer systems</span>
+        <p>Shows how the control unit, ALU, registers, bus and memory work together to fetch, decode and execute a program stored in memory.</p>
+        <a class="open" href="computer-science/von-neumann-architecture.html">Open simulator</a>
+      </li>
+      <li class="card sim">
+        <h3>Turing Machine</h3>
+        <span class="topic">Computational thinking</span>
+        <p>Shows how a Turing machine's tape, read/write head and controller carry out each transition, using a state transition table and diagram.</p>
+        <a class="open" href="computer-science/turing-machine.html">Open simulator</a>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="jc-eng">
+    <h2 id="jc-eng">Junior Cycle Engineering</h2>
+    <ul class="grid">
+      <li class="card sim">
+        <h3>Resistor Colour Code</h3>
+        <span class="topic">Electronics</span>
+        <p>Shows how the colour bands on 4-band and 5-band resistors give a resistor's value and tolerance, working in both directions: from colours to value and from value to colours.</p>
+        <a class="open" href="engineering/resistor-colour-code.html">Open simulator</a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="version">
+  <p>© 2026 Jim Finn · MIT Licence</p>
+</footer>
+
+</body>
+</html>

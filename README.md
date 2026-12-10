@@ -53,6 +53,8 @@ More subjects will be added here as new ideas come up.
 ```
 Simulators/
 ├── README.md
+├── index.html         start page listing every simulator
+├── build-package.ps1  builds the downloadable zip in dist/
 ├── DESIGN.md          design guide for every simulator
 ├── CLAUDE.md          points Claude Code to the design guide
 ├── computer-science/
@@ -69,9 +71,13 @@ Each subject has its own folder, and each simulator is one HTML file named in lo
 
 ## Using a simulator
 
+**Download package**
+
+Download the `Simulators-<date>.zip` package, extract it and open `index.html`. It lists every simulator and works offline. To build the package yourself, run `.\build-package.ps1` in PowerShell. It writes the zip to `dist/`.
+
 **Locally**
 
-1. Download or clone this repository.
+1. Download or clone this repository, then open `index.html`, or:
 2. Open the subject folder.
 3. Double-click the `.html` file to open it in your browser.
 
