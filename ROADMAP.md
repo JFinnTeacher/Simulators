@@ -22,8 +22,8 @@ Last reviewed: 10 December 2026.
 ## Planned
 
 - [ ] Number schemes and conversion process: LC Computer Science
-- [ ] Searching: LC Computer Science
-- [ ] Sorting: LC Computer Science
+- [ ] Searching: LC Computer Science (simpler version of VisuAlgo, see below)
+- [ ] Sorting: LC Computer Science (simpler version of VisuAlgo, see below)
 - [ ] Thermal equilibrium diagrams: LC Engineering
 - [ ] Gas welding flames: LC Engineering
 - [ ] MIG and TIG comparison: LC Engineering
@@ -49,6 +49,7 @@ Tools from **Covered elsewhere** or **Partly covered** that go well beyond LC. F
 | Electronic circuits: sensors and transistor switching | [Falstad circuit simulator](https://www.falstad.com/circuit/) | A potential divider with an LDR or thermistor driving a transistor switch, an LED, buzzer or relay as output, and live voltages at each point. Step through what happens as light or temperature changes, with the voltage divider calculation worked out. Optionally the 555 timer in astable and monostable modes. |
 | Modelling and simulation (ALT 3) | [NetLogo Web](https://www.netlogoweb.org/) | A few ready-made models, such as disease spread or predator and prey, with sliders for the parameters, a live graph and step-by-step runs. Shows the modelling cycle: assumptions, run, compare with real data, refine. No programming language to learn. |
 | Ciphers and encryption | [CrypTool Online](https://www.cryptool.org/en/cto/) | The Caesar cipher (shift each letter) and the Vigenère cipher (a keyword), encrypting and decrypting one letter per step. A frequency analysis chart to break a Caesar cipher, and a brute-force try of all 26 shifts. The idea of symmetric and public-key encryption (two keys, one public and one private), without the maths. |
+| Searching and sorting | [VisuAlgo](https://visualgo.net/) | Built as the planned **Searching** and **Sorting** simulators. Only the LC algorithms: linear and binary search; bubble, insertion, selection, quicksort and merge sort. One comparison or swap per step, with the explanation and a step log. Counts of comparisons and swaps, plotted against list size, to show O(1), O(log n), O(n), O(n log n) and O(n²) growth. VisuAlgo shows the steps but doesn't plot growth. |
 
 ## Partly covered
 
@@ -58,7 +59,6 @@ Tools exist, but they are university level or miss what LC needs. Build only if 
 |-------|---------------|-----------------------|
 | Tensile test | [DoITPoMS tensile test](https://www.doitpoms.ac.uk/tlplib/mechanical_properties/HTML5/tensile_metal.html) | LC terms, stress and strain calculations, exam-style questions. Could become part of Material testing. |
 | Hardness and impact tests | [DoITPoMS Vickers](https://www.doitpoms.ac.uk/tlplib/mechanical_properties/HTML5/hardness.html), [IIT Virtual Labs](https://mec-met-iitk.vlabs.ac.in/exp/bulk-micro-hardness/simulation/index.html) | Little for Charpy and Izod. Nothing covering all the LC tests together. |
-| Algorithm complexity | [VisuAlgo](https://visualgo.net/) shows steps but doesn't plot growth | Step counts plotted against n. Add to the Searching and Sorting simulators. |
 | Compression and error detection | Huffman coding tools, CS Unplugged parity | One guided tool covering run-length encoding, Huffman, parity and checksums. |
 | Levers, linkages and pulleys | PhET Balancing Act, technologystudent.com animations | Mechanical advantage and velocity ratio calculations. |
 | Images | Pixel and bitmap tools on 101computing | Resolution and colour depth with the file-size calculation worked out. |
@@ -72,7 +72,6 @@ These are linked from the **Useful tools on other websites** section of [index.h
 | Recursion, call stack, tracing code | [Python Tutor](https://pythontutor.com/) |
 | Logic gates and circuits | [CircuitVerse](https://circuitverse.org/) |
 | Sound sampling | [101computing Sound Sampling Simulator](https://www.101computing.net/?p=22331) |
-| Searching and sorting visualised | [VisuAlgo](https://visualgo.net/) |
 | SQL | [SQLBolt](https://sqlbolt.com/) |
 | Data analytics (ALT 2) | [CODAP](https://codap.concord.org/) |
 | Embedded systems (ALT 4) | [micro:bit MakeCode](https://makecode.microbit.org/) |
