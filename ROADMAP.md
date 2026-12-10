@@ -8,7 +8,7 @@ Simulators to build, and topics already covered well by other websites. The aim 
 
 Tick a box when the simulator is pushed. When you find a good tool on another website, add it to **Covered elsewhere** and to the **Useful tools on other websites** section of [index.html](index.html). If you decide a linked tool is too complex for LC, move it to **Simpler versions to build**.
 
-Some linked tools also get an **information page**: the underlying theory at the level LC needs, in the specification's terms, with revision notes and exam-style questions, and a link out to the tool for students to try it. Mark these in the **Information page** column of **Covered elsewhere**.
+Some linked tools also get an **information page**: the underlying theory at the level LC needs, in the specification's terms, with revision notes and exam-style questions, and a link out to the tool for students to try it. Information pages go on the Practical Teacher site as content pages (Teacher-Toolkit repository), not in this repository. Mark these in the **Information page** column of **Covered elsewhere**.
 
 Last reviewed: 10 December 2026.
 
